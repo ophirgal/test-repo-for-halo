@@ -1,0 +1,10 @@
+{
+  "storyId": "65023775-23ad-47bf-b3f2-903e783d9260",
+  "storyKey": "HALO-159",
+  "epicKey": "HALO-158",
+  "title": "מנהל המוצר מפרסם את הסיפורים ל-Jira בלחיצה אחת מכרטיס הסיפורים",
+  "decisionId": "3178448a-4d17-425f-b5b9-9affa4dd13f0",
+  "actor": "auto-mode",
+  "approvedAt": "2026-11-29T16:34:27Z",
+  "planHeadSha": "11c5c9056042cc448b5981c08c632cdf9ceddba5"
+}
