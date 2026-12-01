@@ -1,0 +1,614 @@
+/* Halo tokens, shell, sidebar and New Epic rules, copied from
+   harel-pdlc-frontend @ 8e059f8: src/index.css, src/halo/HaloShell.css,
+   src/halo/sidebar/HaloSidebar.css, src/halo/workspace/NewEpicPage.css.
+   The font stack is the theme's; 'Assistant Variable' is not in the checkout,
+   so the stack's fallback (system-ui) draws the text. */
+
+.halo-theme {
+  color-scheme: light;
+  --halo-font-sans: 'Assistant Variable', system-ui, sans-serif;
+  --primary: #0088C9;
+  --primary-solid: #0073AA;
+  --primary-solid-hover: #005F8C;
+  --primary-text: #005F8C;
+  --primary-container: #DBEEF7;
+  --on-primary: #FFFFFF;
+  --on-primary-container: #00354F;
+  --primary-container-subtle: #F0F8FC;
+  --secondary-container: #FDF0CD;
+  --on-secondary-container: #795600;
+  --tertiary: #2D9D3A;
+  --error: #C0392B;
+  --surface: #F4F7F9;
+  --surface-container: #FFFFFF;
+  --surface-dim: #E9EEF3;
+  --on-surface: #16212B;
+  --on-surface-variant: #4F5D6B;
+  --on-surface-placeholder: #627180;
+  --on-surface-disabled: #94A3B1;
+  --outline: #DCE3E9;
+  --outline-variant: #EAEEF2;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --control-h: 40px;
+  --control-h-sm: 32px;
+  --sidebar-w: clamp(300px, 28vw, 400px);
+  --elev-1: 0 1px 2px rgba(22, 33, 43, 0.06);
+  --elev-3: 0 4px 12px rgba(22, 33, 43, 0.12);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+  --halo-border-width: 1px;
+  --halo-viewport-height: 100vh;
+  --halo-text-title: 16px;
+  --halo-text-body: 14px;
+  --halo-text-small: 13px;
+  --halo-text-label: 12px;
+  --halo-leading-body: 20px;
+  --halo-leading-small: 18px;
+  --halo-leading-label: 16px;
+  --halo-weight-semibold: 600;
+}
+
+body {
+  margin: 0;
+  background-color: #f6f8fb;
+  font-family: 'Assistant Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* HaloShell.css */
+.halo-theme {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--halo-font-sans);
+}
+.halo-shell {
+  display: flex;
+  height: var(--halo-viewport-height);
+  overflow: hidden;
+}
+.halo-theme .halo-theme__sidebar {
+  position: relative;
+  z-index: 30;
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  overflow: visible;
+  background: var(--surface-container);
+  border-right: var(--halo-border-width) solid var(--outline);
+}
+.halo-theme .halo-theme__main {
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  background: var(--surface);
+}
+
+/* HaloSidebar.css */
+.halo-theme .halo-sidebar {
+  --sidebar-row-gap: var(--space-1);
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  color: var(--on-surface);
+}
+.halo-theme .halo-sidebar__header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3) var(--space-2) var(--space-4);
+}
+.halo-theme .halo-sidebar__brand {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: calc(var(--space-1) / 2);
+  color: var(--on-surface);
+  text-decoration: none;
+}
+.halo-theme .halo-sidebar__brand svg {
+  width: calc(var(--space-10) + var(--space-2));
+  height: var(--space-6);
+}
+.halo-theme .halo-sidebar__brand span {
+  color: var(--on-surface-variant);
+  font-size: var(--halo-text-label);
+  font-weight: var(--halo-weight-semibold);
+  line-height: var(--halo-leading-label);
+}
+.halo-theme .halo-sidebar__brand .halo-app-version {
+  font-weight: normal;
+}
+.halo-theme .halo-sidebar__header-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.halo-theme .halo-sidebar__icon-button {
+  display: inline-flex;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0;
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+.halo-theme .halo-sidebar__icon-button:hover {
+  background: var(--surface-dim);
+  color: var(--on-surface);
+}
+.halo-theme .halo-sidebar__icon-button svg {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+.halo-theme .halo-sidebar__fixed {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--sidebar-row-gap);
+  padding: var(--space-1) var(--space-2) calc(var(--sidebar-row-gap) / 2);
+  border-bottom: var(--halo-border-width) solid transparent;
+}
+.halo-theme .halo-sidebar__scroll {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: calc(var(--sidebar-row-gap) / 2 - var(--halo-border-width)) var(--space-2) var(--space-2);
+}
+.halo-theme .halo-sidebar__scroll > nav {
+  margin-bottom: var(--sidebar-row-gap);
+}
+.halo-theme .halo-sidebar__row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: calc(var(--space-8) + var(--space-1) / 2);
+  align-items: center;
+  gap: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0 calc(var(--space-2) + var(--space-1) / 2);
+  background: transparent;
+  color: var(--on-surface);
+  font: inherit;
+  font-size: var(--halo-text-body);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.halo-theme .halo-sidebar__row:hover {
+  background: var(--surface-dim);
+}
+.halo-theme .halo-sidebar__row > svg {
+  width: calc(var(--space-4) + var(--space-1) / 2);
+  height: calc(var(--space-4) + var(--space-1) / 2);
+  flex: none;
+}
+.halo-theme .halo-sidebar__row > svg.halo-sidebar__row-end {
+  width: var(--space-4);
+  height: var(--space-4);
+  margin-left: auto;
+  color: var(--on-surface-variant);
+}
+.halo-theme .halo-sidebar__project-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--on-surface-variant);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.halo-theme .halo-sidebar__search {
+  cursor: text;
+}
+.halo-theme .halo-sidebar__search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  padding: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--on-surface);
+  font: inherit;
+}
+.halo-theme .halo-sidebar__search input::placeholder {
+  color: var(--on-surface);
+}
+.halo-theme .halo-sidebar__filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) calc(var(--space-2) + var(--space-1) / 2);
+  color: var(--on-surface-variant);
+  font-size: var(--halo-text-small);
+}
+.halo-theme .halo-sidebar__filters .halo-workspace-panel__summary {
+  flex: 1;
+}
+.halo-theme .halo-sidebar__filters .halo-filter-menu__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  padding: 2px var(--space-1) 2px 6px;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font: inherit;
+  cursor: pointer;
+}
+.halo-theme .halo-sidebar__filters .halo-filter-menu__chip svg {
+  width: 12px;
+  height: 12px;
+}
+.halo-theme .halo-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sidebar-row-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.halo-theme .halo-sidebar__item {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--space-8) + var(--space-1) / 2);
+  align-items: center;
+  gap: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0 calc(var(--space-2) + var(--space-1) / 2);
+  background: transparent;
+  color: var(--on-surface);
+  font: inherit;
+  font-size: var(--halo-text-body);
+  text-align: left;
+  cursor: pointer;
+}
+.halo-theme .halo-sidebar__item:hover {
+  background: var(--surface-dim);
+}
+.halo-theme .halo-sidebar__item-title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.halo-theme .halo-sidebar__type {
+  width: var(--space-4);
+  height: var(--space-4);
+  flex: none;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.halo-theme .halo-sidebar__type--epic {
+  stroke: #8B5CF6;
+}
+.halo-theme .halo-sidebar__status {
+  display: inline-flex;
+  width: calc(var(--space-4) + var(--space-1) / 2);
+  height: calc(var(--space-4) + var(--space-1) / 2);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: var(--on-surface-variant);
+  opacity: 0.5;
+}
+.halo-theme .halo-sidebar__status svg {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+.halo-theme .halo-sidebar__status[data-status='completed'] { color: var(--tertiary); }
+.halo-theme .halo-sidebar__status[data-status='needs-you'] { color: #E8A317; }
+.halo-theme .halo-sidebar__status[data-status='in-progress'] { color: var(--primary); }
+.halo-theme .halo-sidebar__view-all {
+  margin-top: auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font: inherit;
+  font-size: var(--halo-text-small);
+  text-align: center;
+  cursor: pointer;
+}
+.halo-theme .halo-sidebar__footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  border-top: var(--halo-border-width) solid var(--outline);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+}
+.halo-theme .halo-sidebar__user {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+}
+.halo-theme .halo-sidebar__avatar {
+  display: inline-flex;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--primary-container);
+  color: var(--primary-text);
+  font-size: var(--halo-text-label);
+  font-weight: var(--halo-weight-semibold);
+}
+.halo-theme .halo-sidebar__user-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.halo-theme .halo-sidebar__user-copy strong {
+  font-size: var(--halo-text-body);
+  font-weight: var(--halo-weight-semibold);
+}
+.halo-theme .halo-sidebar__user-copy small {
+  color: var(--on-surface-variant);
+  font-size: var(--halo-text-label);
+}
+
+/* NewEpicPage.css */
+.halo-theme .halo-new-epic {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-6);
+}
+.halo-theme .halo-new-epic__column {
+  width: 100%;
+  max-width: 656px;
+  margin: 0 auto;
+}
+.halo-theme .halo-new-epic__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  color: var(--on-surface);
+  font-size: 34px;
+  font-weight: var(--halo-weight-semibold);
+  line-height: 40px;
+}
+.halo-theme .halo-new-epic__title-icon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--primary-container);
+  color: var(--primary-text);
+}
+.halo-theme .halo-new-epic__title-icon svg {
+  width: var(--space-5, 20px);
+  height: var(--space-5, 20px);
+}
+.halo-theme .halo-new-epic__lead {
+  margin: 0 0 var(--space-6);
+  color: var(--on-surface-variant);
+  font-size: var(--halo-text-body);
+  text-align: center;
+}
+.halo-theme .halo-new-epic__box {
+  border: var(--halo-border-width) solid var(--outline);
+  border-radius: 20px;
+  padding: 14px var(--space-4) var(--space-3);
+  background: var(--surface-container);
+  box-shadow: 0 2px 8px rgba(22, 33, 43, 0.06);
+}
+.halo-theme .halo-new-epic__box:focus-within {
+  border-color: var(--primary-solid);
+  box-shadow: 0 0 0 3px rgba(0, 115, 170, 0.15);
+}
+.halo-theme .halo-new-epic__name,
+.halo-theme .halo-new-epic__description {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--on-surface);
+  font: inherit;
+  resize: none;
+}
+.halo-theme .halo-new-epic__name {
+  padding: 2px 0 10px;
+  font-size: 17px;
+  font-weight: var(--halo-weight-semibold);
+}
+.halo-theme .halo-new-epic__description {
+  min-height: 110px;
+  font-size: var(--halo-text-body);
+  line-height: 21px;
+}
+.halo-theme .halo-new-epic__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.halo-theme .halo-new-epic__attach {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+.halo-theme .halo-new-epic__attach svg {
+  width: 18px;
+  height: 18px;
+}
+.halo-theme .halo-new-epic__hint {
+  flex: 1;
+  color: var(--on-surface-disabled);
+  font-size: var(--halo-text-label);
+}
+.halo-theme .halo-new-epic__cancel,
+.halo-theme .halo-new-epic__create {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  box-sizing: border-box;
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: var(--halo-text-body);
+  font-weight: var(--halo-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+.halo-theme .halo-new-epic__cancel {
+  border: 0;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-weight: normal;
+}
+.halo-theme .halo-new-epic__cancel:hover {
+  background: var(--surface-dim);
+}
+.halo-theme .halo-new-epic__create {
+  border: var(--halo-border-width) solid transparent;
+  background: var(--primary-solid);
+  color: var(--on-primary);
+}
+.halo-theme .halo-new-epic__create:hover {
+  background: var(--primary-solid-hover);
+}
+.halo-theme .halo-new-epic__options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2) 0;
+}
+.halo-theme .halo-new-epic__pill {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 36px;
+  align-items: center;
+  gap: var(--space-2);
+  border: var(--halo-border-width) solid var(--outline);
+  border-radius: var(--radius-full);
+  padding: 0 14px 0 10px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font: inherit;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.halo-theme .halo-new-epic__pill.is-locked {
+  background: var(--surface);
+  color: var(--on-surface-variant);
+}
+.halo-theme .halo-new-epic__pill.is-button {
+  cursor: pointer;
+}
+.halo-theme .halo-new-epic__pill.is-button:hover {
+  background: var(--surface);
+}
+.halo-theme .halo-new-epic__pill-mark {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+.halo-theme .halo-new-epic__pill-mark svg {
+  width: 100%;
+  height: 100%;
+}
+.halo-theme .halo-new-epic__pill-key {
+  color: var(--on-surface-variant);
+}
+.halo-theme .halo-new-epic__pill strong {
+  max-width: 170px;
+  overflow: hidden;
+  font-weight: var(--halo-weight-semibold);
+  text-overflow: ellipsis;
+}
+.halo-theme .halo-new-epic__pill-lock,
+.halo-theme .halo-new-epic__pill-chevron {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--on-surface-variant);
+}
+.halo-theme .halo-new-epic__pill-chevron {
+  width: 14px;
+  height: 14px;
+}
+.halo-theme .halo-new-epic__help {
+  margin-top: 36px;
+  padding: 0 var(--space-2);
+  color: var(--on-surface-variant);
+  font-size: var(--halo-text-small);
+  line-height: 19px;
+}
+.halo-theme .halo-new-epic__help p {
+  margin: 0 0 10px;
+}
+.halo-theme .halo-new-epic__help strong {
+  color: var(--on-surface);
+  font-weight: var(--halo-weight-semibold);
+}
+
+/* Wireflow (index.html only) */
+.wf {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--halo-font-sans);
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept A · Visible</title>
+<meta name="description" content="full-width segmented control, both journeys always in view">
+<link rel="stylesheet" href="tokens.css">
+<style>
+.wf { --s: 0.16; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+@media (min-width: 1000px) { .wf { --s: 0.24; } }
+@media (min-width: 1200px) { .wf { --s: 0.32; } }
+@media (min-width: 1400px) { .wf { --s: 0.4; } }
+@media (min-width: 1700px) { .wf { --s: 0.52; } }
+@media (min-width: 2000px) { .wf { --s: 0.65; } }
+@media (min-width: 2400px) { .wf { --s: 0.8; } }
+.wf__flow { min-width: 0; padding: var(--space-8) var(--space-6); }
+.wf h1 { margin: 0 0 var(--space-2); font-size: 24px; line-height: 32px; font-weight: var(--halo-weight-semibold); }
+.wf__intro { max-width: 760px; margin: 0 0 var(--space-8); color: var(--on-surface-variant); font-size: var(--halo-text-body); line-height: var(--halo-leading-body); }
+.wf__row { display: flex; align-items: flex-start; }
+.wf__edge { display: flex; width: 150px; flex: none; flex-direction: column; gap: var(--space-6); padding-top: calc(28px + 720px * var(--s) / 2 - 40px); }
+.wf__arrow { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0 var(--space-2); }
+.wf__label { color: var(--on-surface); font-size: var(--halo-text-label); line-height: var(--halo-leading-label); text-align: center; }
+.wf__label em { display: block; color: var(--on-surface-variant); font-style: normal; }
+.wf__arrow svg { display: block; width: 100%; height: 12px; overflow: visible; }
+.wf__screen { display: flex; flex: none; flex-direction: column; align-items: center; }
+.wf__step { height: 28px; color: var(--on-surface-variant); font-size: var(--halo-text-label); font-weight: var(--halo-weight-semibold); letter-spacing: 0.06em; }
+.wf__thumb { display: block; width: calc(1280px * var(--s)); height: calc(720px * var(--s)); overflow: hidden; border: var(--halo-border-width) solid var(--outline); border-radius: var(--radius-sm); background: var(--surface-container); box-shadow: var(--elev-3); }
+.wf__thumb iframe { width: 1280px; height: 720px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+.wf__name { margin-top: var(--space-3); font-size: var(--halo-text-body); font-weight: var(--halo-weight-semibold); }
+.wf__name a { color: var(--primary-text); }
+.wf__change { max-width: calc(1280px * var(--s)); margin-top: var(--space-1); color: var(--on-surface-variant); font-size: var(--halo-text-small); line-height: var(--halo-leading-small); text-align: center; }
+.wf__sizes { margin-top: var(--space-8); color: var(--on-surface-variant); font-size: var(--halo-text-small); }
+.wf aside { height: 100%; border-left: var(--halo-border-width) solid var(--outline); background: var(--surface-container); }
+.wf details { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.wf details[open] { width: 340px; box-sizing: border-box; padding: var(--space-6); }
+.wf details:not([open]) { width: 40px; }
+.wf summary { cursor: pointer; color: var(--on-surface); font-size: var(--halo-text-body); font-weight: var(--halo-weight-semibold); }
+.wf details:not([open]) summary { padding: var(--space-4) 10px; writing-mode: vertical-rl; list-style: none; }
+.wf details ul { margin: var(--space-4) 0 0; padding-left: 18px; color: var(--on-surface-variant); font-size: var(--halo-text-small); line-height: var(--halo-leading-small); }
+.wf details li { margin-bottom: var(--space-3); }
+.wf details li strong { color: var(--on-surface); }
+@media (max-width: 700px) {
+  .wf { grid-template-columns: 1fr; }
+  .wf aside { border-left: 0; border-top: var(--halo-border-width) solid var(--outline); }
+  .wf details, .wf details[open], .wf details:not([open]) { position: static; width: auto; height: auto; }
+  .wf details:not([open]) summary { writing-mode: horizontal-tb; }
+}
+</style>
+</head>
+<body class="halo-theme wf">
+<div class="wf__flow">
+  <h1>Concept A · Visible</h1>
+  <p class="wf__intro">New Epic with the journey choice as a full-width segmented control above the tool pills. “PRD” is selected first, and the line under the control says what the selected journey does.</p>
+  <div class="wf__row" id="end">
+    <div class="wf__edge">
+      <div class="wf__arrow">
+        <span class="wf__label">Clicks “New Epic”<em>from Workspace — sidebar, as it is today</em></span>
+        <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H94" stroke="var(--primary-solid)" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/><path d="M92 1l8 5-8 5z" fill="var(--primary-solid)"/></svg>
+      </div>
+      <div class="wf__arrow">
+        <span class="wf__label">Clicks “Cancel”<em>back to Workspace, as it is today</em></span>
+        <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6H100" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" vector-effect="non-scaling-stroke"/><path d="M8 1L0 6l8 5z" fill="var(--on-surface-variant)"/></svg>
+      </div>
+    </div>
+    <div class="wf__screen">
+      <div class="wf__step">01</div>
+      <a class="wf__thumb" href="new-epic.html"><iframe src="new-epic.html" title="New Epic"></iframe></a>
+      <div class="wf__name"><a href="new-epic.html">New Epic</a></div>
+      <div class="wf__change">Adds the journey choice, “PRD” | “PRD and stories”, as a segmented control above the pills, with a line that describes the selection.</div>
+    </div>
+    <div class="wf__edge">
+      <div class="wf__arrow">
+        <span class="wf__label">Chooses “PRD” or “PRD and stories”, clicks “Create epic”<em>to the Epic pane, as it is today</em></span>
+        <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H94" stroke="var(--primary-solid)" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/><path d="M92 1l8 5-8 5z" fill="var(--primary-solid)"/></svg>
+      </div>
+    </div>
+  </div>
+  <p class="wf__sizes">Shown at desktop, landscape, 1280×720: the viewport the approved structure names (Playwright Desktop Chrome). New Epic has no phone layout.</p>
+</div>
+<aside><details open><summary>Choices made in this prototype</summary><ul><li><strong>Direction, Visible:</strong> both journeys are visible at all times, as a full-width segmented control above the tool pills. The description sits right under it. The Jira and Confluence pills stay as they are today.</li>
+<li><strong>One page.</strong> The structure changes one screen, New Epic. Workspace and the Epic pane stay as they are today and get no page; “Create epic” and “Cancel” come back here.</li>
+<li><strong>“PRD” is selected first</strong> on every visit (Q7's working assumption), and the choice is not carried over from the last epic.</li>
+<li><strong>The line under the choice</strong> says what each journey does. Its wording is mine: “The agent writes the PRD. Once you approve it, the stories follow in their own step.” / “The agent writes the PRD and the stories together. You review both and publish at one gate.”</li>
+<li><strong>The next step draws</strong> New Epic in four states: default (PRD), “PRD and stories” selected, creating (the choice locked like the other fields), and create failed (the choice kept).</li>
+<li><strong>Font:</strong> the theme's “Assistant Variable” is not in the checkout, so the stack's fallback, system-ui, draws the text.</li>
+<li><strong>Sample data</strong> (project Customer Portal, board PORTAL, three epics, Noa Cohen) is illustrative.</li>
+</ul></details></aside>
+</body>
+</html>
