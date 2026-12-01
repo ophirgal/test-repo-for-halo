@@ -1,0 +1,15 @@
+{
+  "storyId": "b52fabc0-038c-4a9a-8514-9a1f286b7788",
+  "storyKey": "HALO-142",
+  "epicKey": "HALO-141",
+  "title": "עיצוב בחירת המסע במסך אפיק חדש",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "6a8951fd-212f-4848-8185-5fe8089961ff",
+      "actor": "auto-mode",
+      "approvedAt": "2026-12-01T11:22:47.951944Z",
+      "headSha": "e8680dfd78f00d9b3b41851ac7e533eddb571c3d"
+    }
+  ]
+}
