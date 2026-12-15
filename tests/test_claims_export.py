@@ -104,6 +104,10 @@ class AmountTest(unittest.TestCase):
     def test_float_is_refused(self):
         self.assert_refused(1.5)
 
+    def test_too_large_is_refused(self):
+        # Beyond the 28-digit Decimal context: InvalidOperation must surface as ValueError.
+        self.assert_refused(D("1E+30"))
+
     def test_non_finite_is_refused(self):
         self.assert_refused(D("NaN"))
         self.assert_refused(D("Infinity"))

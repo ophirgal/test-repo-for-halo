@@ -70,8 +70,10 @@ def row(claim):
 def write_csv(claims, out):
     """Write the header and one row per claim, in the given order, to a text stream.
 
-    Open a file for it with newline="". Every claim is formatted first, so a
-    claim that cannot be written raises ValueError and nothing is written.
+    For a file, open it with open(path, "w", newline="", encoding="utf-8"), so
+    the file is UTF-8 on every platform, whatever its default encoding. Every
+    claim is formatted first, so a claim that cannot be written raises
+    ValueError and nothing is written.
     """
     rows = [row(claim) for claim in claims]
     writer = csv.writer(out, lineterminator="\r\n")
