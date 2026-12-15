@@ -1,0 +1,14 @@
+{
+  "storyId": "5f9a7e18-23b1-44e9-9b3c-b7044e30e420",
+  "storyKey": "5f9a7e18",
+  "title": "e2e-new Design",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "4d9ae60c-98a2-4bdd-8bf9-036dbcf18a6b",
+      "actor": "claude-qa (guest)",
+      "approvedAt": "2026-12-15T18:39:45.622784Z",
+      "headSha": "a1f166f62256d17bd3774ed1e8fcfa32c8077bd8"
+    }
+  ]
+}
