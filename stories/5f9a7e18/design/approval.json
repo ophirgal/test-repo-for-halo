@@ -16,6 +16,13 @@
       "actor": "claude-qa (guest)",
       "approvedAt": "2026-12-15T19:04:45.801132Z",
       "headSha": "fb4b09851ab0d5ccd59f29c83dbec3ff7b30748b"
+    },
+    {
+      "step": "screens",
+      "decisionId": "1d10183f-44ff-4819-a215-ad826dc3d966",
+      "actor": "claude-qa (guest)",
+      "approvedAt": "2026-12-15T19:06:42.058232Z",
+      "headSha": "7b363f52058bc43666d3cdb5aae48c9dfd6fe3b4"
     }
   ]
 }
