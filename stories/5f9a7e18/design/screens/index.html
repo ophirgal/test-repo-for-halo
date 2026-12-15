@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims list CSV export · Screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:var(--sp-6)}
+h1{margin:0 0 var(--sp-2);font-size:var(--fs-xl)}
+.intro{color:var(--muted);margin:0 0 var(--sp-6);max-width:75ch}
+h2{font-size:var(--fs-lg);margin:0 0 var(--sp-1)}
+.what{margin:0 0 var(--sp-4);color:var(--muted);font-size:var(--fs-sm)}
+ul.grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:var(--sp-5)}
+.thumb{--s:.28;display:block;width:calc(1280px * var(--s));height:calc(800px * var(--s));overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.st{display:inline-block;margin-top:var(--sp-2);font-weight:600}
+li p{margin:var(--sp-1) 0 0;font-size:var(--fs-sm);color:var(--muted)}
+.notes{margin-top:var(--sp-6)} .notes h2{font-size:var(--fs-md)} .notes ul{font-size:var(--fs-sm);line-height:1.5;padding-left:18px}
+</style></head>
+<body><div class="wrap">
+<h1>Claims list CSV export: screens</h1>
+<p class="intro">Every state of the one screen this story changes, drawn at desktop 1280×800 (landscape), the only device the approved structure names. Drawn from the approved concept A (Prominent).</p>
+<section><h2>01 Claims list</h2>
+<p class="what">Changed: a primary “Export CSV” button at the top right of the page header downloads <code>claims.csv</code> (<code>claim_id</code>, <code>amount_ils</code>, <code>opened_at_utc</code>), and an inline message appears if the export fails.</p>
+<ul class="grid"><li><a class="thumb" href="claims-list.default.html"><iframe src="claims-list.default.html" title="Claims list (default)"></iframe></a>
+<a class="st" href="claims-list.default.html">Default</a><p>The list with “Export CSV” ready. Clicking it starts the export.</p></li><li><a class="thumb" href="claims-list.exporting.html"><iframe src="claims-list.exporting.html" title="Claims list (exporting)"></iframe></a>
+<a class="st" href="claims-list.exporting.html">Exporting</a><p>The button is busy and disabled while claims.csv is prepared. The list stays usable.</p></li><li><a class="thumb" href="claims-list.error.html"><iframe src="claims-list.error.html" title="Claims list (error)"></iframe></a>
+<a class="st" href="claims-list.error.html">Error</a><p>An inline message names the failure and its cause, with a “Try again” button. “Export CSV” is available again.</p></li><li><a class="thumb" href="claims-list.empty.html"><iframe src="claims-list.empty.html" title="Claims list (empty)"></iframe></a>
+<a class="st" href="claims-list.empty.html">Empty</a><p>No claims, so “Export CSV” is disabled. No header-only file is offered.</p></li></ul></section>
+<section class="notes"><h2>Choices made</h2><ul>
+<li>No claims screen exists in the repository, so the page is drawn from the story and the approved prototype. Only the button and the error message are marked as the change. The font is the system UI stack; no font file is embedded.</li>
+<li>Exporting: the button shows a spinner with “Exporting…” and is disabled, so a second click can’t start a duplicate export.</li>
+<li>Error: the message sits above the table, with its cause and a “Try again” button, which leads to the exporting state. The cause in the sample is a server timeout. The real wording should follow the actual failure.</li>
+<li>Empty: the table’s “No claims yet” message is the list’s own content, not part of this change. Only the disabled button is marked.</li>
+<li>A success confirmation (such as a toast) is not drawn, because the inventory names no such state: the browser’s own download is the feedback.</li>
+<li>The “Claims desk” name in the app bar leads back to this gallery.</li>
+</ul></section>
+</div></body></html>

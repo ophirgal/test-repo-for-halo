@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · Prominent</title>
+<meta name="description" content="primary Export button in the page header, top right">
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{background:var(--bg)}
+.layout{display:flex;min-height:100vh;align-items:stretch}
+.flow{flex:1;min-width:0;padding:var(--sp-6)}
+.flow h1{margin:0 0 var(--sp-2);font-size:var(--fs-xl)}
+.flow > p{margin:0 0 var(--sp-6);color:var(--muted);max-width:70ch}
+.wf{--s:.28;display:flex;flex-direction:column;align-items:flex-start}
+.step{font-size:var(--fs-sm);color:var(--muted);font-weight:600;margin-bottom:var(--sp-2)}
+.thumb{display:block;width:calc(1280px * var(--s));height:calc(800px * var(--s));overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 2px 8px rgba(28,36,48,.08)}
+.thumb iframe{width:1280px;height:800px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.name{margin-top:var(--sp-2);font-weight:600}
+.delta{font-size:var(--fs-sm);color:var(--muted);margin-top:2px;max-width:calc(1280px * var(--s))}
+.loop{margin-top:var(--sp-3);width:calc(1280px * var(--s))}
+.loop svg{display:block;width:100%;height:56px}
+.loop .lbl{font-size:var(--fs-sm);color:var(--ink);text-align:center;margin-bottom:2px}
+.sizes{margin-top:var(--sp-5);font-size:var(--fs-sm);color:var(--muted)}
+aside{width:340px;flex:none;background:var(--surface);border-left:1px solid var(--line)}
+aside details{height:100%;padding:var(--sp-5)}
+aside summary{font-weight:600;cursor:pointer}
+aside ul{padding-left:18px;font-size:var(--fs-sm);line-height:1.5}
+aside details:not([open]){padding:var(--sp-3) var(--sp-2)}
+aside:has(details:not([open])){width:44px}
+aside details:not([open]) summary{writing-mode:vertical-rl;list-style:none}
+@media (min-width:900px){.wf{--s:.36}}
+@media (min-width:1200px){.wf{--s:.5}}
+@media (min-width:1600px){.wf{--s:.66}}
+@media (min-width:2400px){.wf{--s:.9}}
+@media (max-width:700px){.layout{flex-direction:column} aside{width:auto;border-left:0;border-top:1px solid var(--line)} .wf{--s:.22}}
+</style></head>
+<body><div class="layout">
+<div class="flow">
+<h1>Concept A · Prominent: export the claims list as CSV</h1>
+<p>A claims-team member opens the claims list, clicks “Export CSV”, the browser saves <code>claims.csv</code>, and they stay on the list.</p>
+<div class="wf">
+<div class="step">01</div>
+<a class="thumb" href="claims-list.html"><iframe src="claims-list.html" title="Claims list"></iframe></a>
+<div class="name"><a href="claims-list.html">Claims list</a></div>
+<div class="delta">New: a primary “Export CSV” button at the top right of the page header.</div>
+<div class="loop"><div class="lbl">Clicks “Export CSV”: claims.csv downloads, stays on Claims list</div>
+<svg viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+<path d="M300 2 V30 Q300 44 286 44 H114 Q100 44 100 30 V6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" marker-end="url(#ah)"/></svg></div>
+</div>
+<p class="sizes">Shown at desktop 1280×800 (landscape), the only device the approved structure names.</p>
+</div>
+<aside><details open><summary>Choices made in this prototype</summary><ul><li>Direction: the export is the page's main action, a filled primary button beside the “Claims” heading, visible on arrival.</li><li>No claims screen exists in the repository and no screenshot was attached, so the Claims list is drawn from the story: an app bar, a heading, and a table of sample claims. Only “Export CSV” is marked as the change.</li>
+<li>The exported file has exactly <code>claim_id</code>, <code>amount_ils</code>, <code>opened_at_utc</code>, in that order, with an English header row (columns.png). The on-screen table keeps its own columns.</li>
+<li>One click downloads <code>claims.csv</code> with every claim the list shows. There is no dialog and no column picker. In the prototype the button links back to the same page.</li>
+<li>The next step draws the other states: exporting (button busy and disabled), error (inline message with retry), and empty (button disabled).</li>
+<li>The “Claims desk” name in the app bar leads back to this overview.</li></ul></details></aside>
+</div></body></html>
