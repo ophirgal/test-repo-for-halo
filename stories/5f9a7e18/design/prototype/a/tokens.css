@@ -1,0 +1,28 @@
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#1c2430; --muted:#5b6675; --line:#dde2e8;
+  --accent:#1f5fbf; --accent-ink:#ffffff; --accent-soft:#e8f0fb;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --fs-sm:13px; --fs-md:15px; --fs-lg:20px; --fs-xl:24px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --radius:6px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);font-size:var(--fs-md);color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.app-bar{display:flex;align-items:center;gap:var(--sp-3);height:56px;padding:0 var(--sp-6);background:var(--ink);color:#fff}
+.app-bar a{color:#fff;text-decoration:none;font-weight:600;font-size:var(--fs-md);display:flex;align-items:center;gap:var(--sp-2)}
+.app-bar .user{margin-left:auto;font-size:var(--fs-sm);opacity:.85}
+main{max-width:1120px;margin:0 auto;padding:var(--sp-6)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
+th,td{text-align:left;padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line)}
+th{font-size:var(--fs-sm);color:var(--muted);font-weight:600;background:#fafbfc}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.status{display:inline-block;padding:2px 8px;border-radius:10px;font-size:var(--fs-sm);background:var(--accent-soft);color:var(--accent)}
+.status.closed{background:#eef0f2;color:var(--muted)}
+.status.review{background:#fff4e0;color:#8a5a00}
+.foot{padding:var(--sp-3) var(--sp-4);font-size:var(--fs-sm);color:var(--muted);border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:var(--sp-2);height:36px;padding:0 var(--sp-4);border-radius:var(--radius);font:600 var(--fs-sm)/1 var(--font);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
+.btn-secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
