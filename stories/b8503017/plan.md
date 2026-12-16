@@ -7,12 +7,12 @@ The story asks for a new file `qa/qa-20261216-s2.txt` holding one greeting line.
 
 ## Change
 - Create `qa/qa-20261216-s2.txt`. The repo has no `qa/` folder yet, so this creates it too.
-- Content: exactly the 13 bytes `Hello from S2`, with no trailing newline. That is the spec text and nothing else, and it matches the repo's existing `hello_world.txt`, which also ends without a newline.
+- Content: exactly 14 bytes, `Hello from S2` followed by a single trailing newline (`\n`), and nothing else. The developer asked for the trailing newline. The spec doesn't specify one, and the repo's `hello_world.txt` ends without one.
 - No other files change.
 
 ## Repo rules
 - A search of the whole checkout found no `CLAUDE.md`, `AGENTS.md` or `.factory/`. `docs/` contains only HTML pages and `docs/plans/`. No repo conventions apply beyond matching the existing text file's style.
 
 ## Verification
-- `printf 'Hello from S2' | cmp - qa/qa-20261216-s2.txt` exits 0. This is a byte-exact check, so it catches an extra newline or extra text.
+- `printf 'Hello from S2\n' | cmp - qa/qa-20261216-s2.txt` exits 0. This is a byte-exact check, so it catches a missing newline, an extra one, or extra text.
 - `git status` shows only the new file.
