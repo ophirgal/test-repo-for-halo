@@ -1,0 +1,1 @@
+The greeting must be exactly "Hello from S2" (no other text on that line).
