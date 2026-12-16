@@ -16,6 +16,13 @@
       "actor": "qa-s4 (guest)",
       "approvedAt": "2026-12-16T10:15:06.837663Z",
       "headSha": "727a16a7423e649989947df59951f0953d65cdef"
+    },
+    {
+      "step": "screens",
+      "decisionId": "25005bfa-a72a-4c92-9da6-02ac246d4c9e",
+      "actor": "qa-s4 (guest)",
+      "approvedAt": "2026-12-16T10:16:05.048851Z",
+      "headSha": "da8465f234faaa347af9e3db652c28c16c2b19e4"
     }
   ]
 }
