@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="1280x800">
+<title>Guestbook</title>
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Back to the flow</a></p>
+  <h1>Guestbook</h1>
+  <form action="guestbook.html">
+    <div class="name-field" data-change="new">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" maxlength="50" autocomplete="name" placeholder="Anonymous" value="">
+    </div>
+    <label for="message">Your message</label>
+    <div class="row">
+      <input type="text" id="message" name="message" placeholder="Write one line…" autocomplete="off" value="" aria-describedby="message-hint">
+      <button type="submit">Send</button>
+    </div>
+    <p class="hint" id="message-hint">One line, up to 200 characters.</p>
+  </form>
+  <section aria-labelledby="latest">
+  <h2 id="latest">Latest messages</h2>
+  <ol>
+    <li><span class="entry" data-change="changed"><span class="who">Maya Levin</span><span class="msg" dir="auto">Lovely little server — the jungle page made my morning.</span></span><time datetime="2026-12-16T09:41:00Z">2026-12-16 11:41</time></li>
+    <li><span class="entry" data-change="changed"><span class="who anon">Anonymous</span><span class="msg" dir="auto">Thanks for keeping it simple. No sign-up, just a note.</span></span><time datetime="2026-12-16T08:12:00Z">2026-12-16 10:12</time></li>
+    <li><span class="entry" data-change="changed"><span class="who">Tom Haddad</span><span class="msg" dir="auto">Stopped by from the KV store docs. Hello from Haifa!</span></span><time datetime="2026-12-15T17:05:00Z">2026-12-15 19:05</time></li>
+    <li><span class="entry" data-change="changed"><span class="who">Noa</span><span class="msg" dir="auto">First time leaving a message on a guestbook since 2004 🙂</span></span><time datetime="2026-12-15T10:30:00Z">2026-12-15 12:30</time></li>
+    <li><span class="entry" data-change="changed"><span class="who anon">Anonymous</span><span class="msg" dir="auto">Health check says ok, and so do I.</span></span><time datetime="2026-12-14T21:48:00Z">2026-12-14 23:48</time></li>
+  </ol>
+  </section>
+</main>
+</body>
+</html>
