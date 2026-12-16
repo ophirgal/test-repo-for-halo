@@ -9,13 +9,6 @@
       "actor": "qa-s4 (guest)",
       "approvedAt": "2026-12-16T09:57:57.234193Z",
       "headSha": "aaf06a71dfff911ed9635bb27fc9a1c6d340bd5e"
-    },
-    {
-      "step": "prototype",
-      "decisionId": "a6aa38f6-4b5d-4188-a50d-a8be7603a25e",
-      "actor": "qa-s4 (guest)",
-      "approvedAt": "2026-12-16T10:09:15.085018Z",
-      "headSha": "103045cbe907d32faf49efe6d2af41f036c5002a"
     }
   ]
 }
