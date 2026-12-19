@@ -21,7 +21,7 @@ Today the messages can only be viewed on the `/guestbook` page, which shows the 
   - The time is written with `store.TIME_FORMAT` (`%Y-%m-%dT%H:%M:%SZ`, defined in `guestbook/store.py`).
 - **`guestbook/__main__.py`** (new) adds the command `python3 -m guestbook export OUT.csv`, run from the repo root like `serve.py`.
   - Source: `GUESTBOOK_PATH`, or `./guestbook.jsonl` if it is unset. This is the same rule `serve.py` uses (`DEFAULT_GUESTBOOK_PATH`, `serve.py:95` and `:386`).
-  - Writes every message, oldest first, to `OUT`, opened with `open(OUT, "w", newline="", encoding="utf-8")`. An existing `OUT` is overwritten.
+  - Writes every message, oldest first, to `OUT`, opened with `open(OUT, "w", newline="", encoding="utf-8")`. An existing `OUT` is overwritten. The command calls `read_all` first and opens `OUT` only after the read succeeds, so a failed read never empties an existing `OUT`.
   - Errors:
     - argparse handles usage errors (exit 2).
     - An `OSError` while reading the source or writing `OUT` prints `error: …` on stderr and exits 1. This follows the repo's other CLI (`src/ledger/cli.py:90`); without it the user would see a Python traceback.
@@ -29,11 +29,17 @@ Today the messages can only be viewed on the `/guestbook` page, which shows the 
 - **`README.md`**: add one "Exporting messages" bullet with the command to the Guestbook section. The README documents every feature this way.
 
 ## Decisions
-- **Columns `sent_at_utc`, `message`.** These are the two fields of each stored record (`t`, `m`). The developer picked the option "export the guestbook.jsonl messages (time + text)".
+- **Columns `sent_at_utc`, `message`.** These are the two fields of each stored record (`t`, `m`). The developer chose "time (UTC) + message" for the columns.
 - **All messages, not only the latest 20.** The goal is sharing the list. The 20-message limit belongs to the page.
 - **Oldest first**, the order the file already has. The developer confirmed this.
 - **Message text is written exactly as stored.** Formula-like cells (`=`, `+`, `-`, `@`) get no special handling, the same as the claims export. The developer confirmed this.
 - **A missing source file gives a header-only CSV and exit 0.** The developer confirmed this.
+- **The developer also confirmed:**
+  - the shared `read_all()` refactor of `_load`
+  - the short `error: …` message with exit 1
+  - the one-line README bullet
+  - the `sent_at_utc` (UTC) and `message` columns
+  - overwriting an existing `OUT`
 
 ## Tests: `tests/test_guestbook_export.py` (unittest, like `tests/test_guestbook.py`)
 - `write_csv`: the header, rows, UTC `Z` times, and commas, quotes and Hebrew text that read back unchanged through `csv.reader`.
@@ -42,6 +48,7 @@ Today the messages can only be viewed on the `/guestbook` page, which shows the 
   - a missing source writes a header-only file and exits 0
   - an invalid line is skipped with a warning on stderr
   - an `OUT` in a missing directory exits 1 with `error:` on stderr
+  - an unreadable source (a directory given as `GUESTBOOK_PATH`) exits 1 and leaves an existing `OUT` unchanged
 - The existing `tests/test_guestbook.py` must still pass, which guards the `_load` change.
 
 ## Verification
@@ -54,4 +61,4 @@ Today the messages can only be viewed on the `/guestbook` page, which shows the 
 
 ## Departures from the story
 - "Greetings list" means the guestbook messages, as the developer chose. No separate greetings list is added.
-- The README bullet and the exit-1 error message go a little beyond the done-when. Both follow how the repo already does things (README per feature, `ledger` CLI errors).
+- The README bullet and the exit-1 error message go a little beyond the done-when. The developer asked for both.
