@@ -29,9 +29,11 @@ Today the messages can only be viewed on the `/guestbook` page, which shows the 
 - **`README.md`**: add one "Exporting messages" bullet with the command to the Guestbook section. The README documents every feature this way.
 
 ## Decisions
+- **Columns `sent_at_utc`, `message`.** These are the two fields of each stored record (`t`, `m`). The developer picked the option "export the guestbook.jsonl messages (time + text)".
 - **All messages, not only the latest 20.** The goal is sharing the list. The 20-message limit belongs to the page.
-- **Oldest first**, the order the file already has.
-- **Message text is written exactly as stored.** Formula-like cells (`=`, `+`, `-`, `@`) get no special handling, the same as the claims export.
+- **Oldest first**, the order the file already has. The developer confirmed this.
+- **Message text is written exactly as stored.** Formula-like cells (`=`, `+`, `-`, `@`) get no special handling, the same as the claims export. The developer confirmed this.
+- **A missing source file gives a header-only CSV and exit 0.** The developer confirmed this.
 
 ## Tests: `tests/test_guestbook_export.py` (unittest, like `tests/test_guestbook.py`)
 - `write_csv`: the header, rows, UTC `Z` times, and commas, quotes and Hebrew text that read back unchanged through `csv.reader`.
