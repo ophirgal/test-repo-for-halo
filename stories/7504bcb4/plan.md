@@ -4,7 +4,7 @@
 
 The story ("e2e-v2 save greetings") reads in full: "Let users save greetings somewhere so they are kept." The developer settled the open points in chat:
 
-1. **Custom greeting in the CLI.** The option they picked reads: "hello_world.sh takes a greeting, saves it to a file and prints it on later runs."
+1. **Custom greeting in the CLI.** The developer picked this option from the planner's questions card. The card described it as "hello_world.sh takes a greeting, saves it to a file and prints it on later runs."
 2. **A local file whose path is set by an env var.**
 3. **All greetings are kept, as a list.**
 
@@ -23,6 +23,8 @@ The work lands in `ophirgal/test-repo-for-halo` on `halo/feat/7504bcb4-20261219-
   - Running it today prints `OK: 13 checks passed`, which the README quotes at `README.md:16`.
 - **Env-var file convention:** the README documents `GUESTBOOK_PATH` (default `./guestbook.jsonl`) and `KV_PATH` (default `./kv.log`). Both defaults are relative to the start directory and both are listed in `.gitignore`. Reading the guestbook never creates its file, and neither feature creates a missing directory.
 - `smoke_test.py` refers only to `/hello_world.txt` (line 25), never to the shell script.
+- `.gitignore` holds `kv.log` and `guestbook.jsonl`.
+- `tests/` holds 14 Python test modules (`tests/test_*.py`). The README's gate for them is `python -m unittest discover -s tests`.
 
 ## Design (CLI contract)
 
@@ -30,6 +32,7 @@ The work lands in `ophirgal/test-repo-for-halo` on `halo/feat/7504bcb4-20261219-
 | --- | --- | --- |
 | `hello_world.sh save <text…>` | nothing; appends the greeting as one line to the file | 0 |
 | `hello_world.sh save` with no non-space text | nothing; one usage line on stderr; the file is not touched | 2 |
+| `hello_world.sh clear` (any further arguments ignored) | nothing; empties the file (truncates it to 0 bytes, keeps it); if the file is missing, does nothing and does not create it | 0 |
 | `hello_world.sh` (any other arguments, or none), when the file holds greetings | every saved greeting, one per line, oldest first | 0 |
 | `hello_world.sh` (any other arguments, or none), when the file is missing or empty | `Hello, World!` (as today) | 0 |
 
@@ -42,30 +45,35 @@ The work lands in `ophirgal/test-repo-for-halo` on `halo/feat/7504bcb4-20261219-
 
 ## Changes
 
-1. **`hello_world.sh`** (keep mode `100755` and the shebang): a `save` branch and a read-then-print default branch, implementing the contract above. Update the header comment.
+1. **`hello_world.sh`** (keep mode `100755` and the shebang): a `save` branch, a `clear` branch (`[ -e "$path" ] && : > "$path"`, so a missing file stays missing) and a read-then-print default branch, implementing the contract above. Update the header comment.
 2. **`test_hello_world.sh`**:
-   - Run every existing case with `GREETINGS_PATH` pointing at a missing file under `$TMP`, so that a stray `greetings.txt` in the repo root can't break them. For the `env -i` case, pass the variable inside `env -i`.
+   - **Existing cases:** all four runs and all 13 checks keep their exact expectations (`Hello, World!\n`, empty stderr, exit 0, executable bit). With no `greetings.txt` in the repo root they would pass with no change at all.
+     - The one change to them: every existing case runs with `GREETINGS_PATH` pointing at a missing file under `$TMP`. For the `env -i` case, the variable is passed inside `env -i`.
+     - Why: the test runs from the repo root, so a `greetings.txt` saved there while trying the feature would make those checks fail.
    - Add these cases, each with its own file under `$TMP`:
      - `save A` then `save B`, then a plain run prints `A\nB\n`. This shows that saving appends, keeps the order and honours `GREETINGS_PATH`.
+     - `save A`, `clear`, then a plain run prints `Hello, World!`, exits 0 and leaves the file at 0 bytes. A later `save B` then shows only `B`.
+     - `clear` with no file exits 0, prints nothing and creates no file.
      - `save` with no text exits 2 and creates no file.
      - A plain run with no file prints `Hello, World!` and creates no file.
      - `save '%s -n שלום'` comes back byte-exact on a plain run. This guards the `printf '%s'`/no-`echo` rule.
 3. **`.gitignore`**: add `greetings.txt`.
 4. **`README.md`**:
-   - Replace "arguments are ignored" with the `save` usage and the plain-run behaviour.
-   - Document `GREETINGS_PATH`, its default, the newline rule, and that a greeting is deleted by editing the file.
+   - Replace "arguments are ignored" with the `save` and `clear` usage and the plain-run behaviour.
+   - Document `GREETINGS_PATH`, its default and the newline rule. Say that `clear` removes every greeting with no confirmation and no undo, and that a single greeting is deleted by editing the file.
    - Update the sample test output to the new check count.
 
 ## Departures from the story and the existing contract
 
-- **`save` is no longer an ignored argument.** HALO-128 said arguments are ignored. Every other argument still is.
+- **`save` and `clear` are no longer ignored arguments.** HALO-128 said arguments are ignored. Every other argument still is.
+- **`clear` was added at the developer's request.** The story didn't ask for it. It runs with no confirmation prompt, which keeps the script non-interactive like the rest of it.
 - **The plain run changes:** once any greeting is saved, it prints the saved list instead of `Hello, World!`. This follows the option the developer chose.
 - **Names chosen here,** because the story names none: `save`, `GREETINGS_PATH` and `greetings.txt`.
 
 ## Left out
 
 - `serve.py`, `/guestbook`, `/kv/` and `smoke_test.py` are not changed.
-- No `delete`/`clear` command, length cap, timestamps, de-duplication or save confirmation.
+- No command to delete a single greeting, length cap, timestamps, de-duplication or save confirmation.
 
 ## Verification
 
