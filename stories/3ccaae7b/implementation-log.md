@@ -58,3 +58,15 @@ No departures from the plan.
   story asks for, and the README does not mention `NAME`. The test is unaffected
   (`unset NAME`). If wanted, a follow-up can document `NAME` in the README.
 - Ran: `bash test_hello_world.sh` → `OK: 16 checks passed`.
+
+## Review round 3
+- Finding F-57edb640 (note: the README never mentions `NAME`, so on a host that already
+  exports it, such as WSL, the documented `bash hello_world.sh` prints
+  `Hello, <hostname>!`): left open on purpose, for the person merging. Adding `NAME`
+  usage text to the README was tried in round 1 (f90dbb0) and reverted in round 2
+  (finding F-39bbec6c), because the approved plan lists "README usage text for NAME"
+  under "Left out". Re-adding it would break the plan again. Whether to document `NAME`
+  is the plan owner's call: a follow-up, or a plan change, can add it.
+- Also from the story chat: an empty `NAME` (`NAME=`) prints `Hello, !` with exit 0
+  (checked with `NAME= bash hello_world.sh`), as the plan decided (`${NAME-World}`).
+- No code change this round. `bash test_hello_world.sh` → `OK: 16 checks passed`.
