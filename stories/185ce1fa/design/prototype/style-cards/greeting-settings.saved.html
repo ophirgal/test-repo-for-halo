@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="1440x900">
+<title>Greeting settings (saved)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+main { max-width: 56rem; }
+h1 { text-align: center; font-size: 2.5rem; }
+.field { margin: 1.5rem auto; max-width: 28rem; }
+.field label { font-size: 1.125rem; }
+fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
+legend { font-size: 1.125rem; text-align: center; width: 100%; margin-bottom: 0.75rem; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.card { position: relative; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; padding: 1.25rem 1rem; border: 1px solid var(--line); border-radius: 8px; font-weight: 400; cursor: pointer; text-align: center; }
+.card input { position: absolute; top: 0.75rem; left: 0.75rem; }
+.card:has(input:checked) { border: 2px solid var(--text); padding: calc(1.25rem - 1px) calc(1rem - 1px); }
+.cname { color: var(--muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: .05em; }
+.sample { font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.actions { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.actions .btn { min-width: 12rem; text-align: center; padding: 0.75rem 1.5rem; }
+.status { max-width: 28rem; margin: 0 auto; }
+.slot { margin: 0; }
+@media (max-width: 40rem) { h1 { font-size: 2rem; } .cards { grid-template-columns: 1fr; } .card { flex-direction: row; justify-content: space-between; padding-left: 2.5rem; } .card:has(input:checked){padding-left: calc(2.5rem - 1px);} .card input { top: 50%; transform: translateY(-50%); } .sample { font-size: 1.25rem; } .actions .btn { width: 100%; box-sizing: border-box; } }
+</style>
+</head>
+<body data-change="new">
+<main>
+  <h1>Greeting settings</h1>
+  <p class="status" role="status"><strong>Saved.</strong> The greeting now says “Hello, Maya!”.</p>
+  <div class="field">
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" value="Maya" maxlength="40" aria-describedby="name-hint">
+    <p class="hint" id="name-hint">Up to 40 characters.</p>
+  </div>
+  <fieldset>
+    <legend>Greeting style</legend>
+    <div class="cards"><label class="card"><input type="radio" name="style" value="friendly" checked><span class="cname">Friendly</span><span class="sample">Hello, Maya!</span></label><label class="card"><input type="radio" name="style" value="formal"><span class="cname">Formal</span><span class="sample">Good day, Maya.</span></label><label class="card"><input type="radio" name="style" value="casual"><span class="cname">Casual</span><span class="sample">Hey Maya</span></label></div>
+  </fieldset>
+  <div class="actions"><a class="btn primary" href="greeting-settings.saved.html">Save</a><span class="back" title="Leads to the Greeting page at /, as it is today">← Back to the greeting</span></div>
+</main>
+</body>
+</html>

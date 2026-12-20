@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compact list</title>
+<meta name="description" content="A small, dense form in the guestbook's look: a stacked radio list with each style's sample beside it.">
+<link rel="stylesheet" href="tokens.css">
+<style>
+:root { --s: 0.2; }
+@media (min-width: 900px) { :root { --s: 0.22; } }
+@media (min-width: 1100px) { :root { --s: 0.27; } }
+@media (min-width: 1400px) { :root { --s: 0.34; } }
+@media (min-width: 1700px) { :root { --s: 0.42; } }
+@media (min-width: 2000px) { :root { --s: 0.5; } }
+@media (min-width: 2400px) { :root { --s: 0.6; } }
+body { display: flex; min-height: 100vh; }
+.flow { flex: 1; min-width: 0; padding: 1.5rem 2rem; }
+.flow h1 { margin: 0 0 .25rem; }
+.intro { color: var(--muted); margin: 0 0 1.5rem; }
+.entry { color: var(--muted); font-size: .875rem; margin: 0 0 .5rem; }
+.row { display: flex; align-items: flex-start; gap: 0; }
+.screen { margin: 0; }
+.step { font-weight: 700; color: var(--muted); margin-bottom: .25rem; }
+.frames { position: relative; width: calc(1440px * var(--s) + 375px * var(--s) * .35); height: calc(900px * var(--s) + 844px * var(--s) * .4); }
+.frames a { position: absolute; overflow: hidden; display: block; border: 1px solid #bbb; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.desk { left: 0; top: 0; width: calc(1440px * var(--s)); height: calc(900px * var(--s)); }
+.phone { right: 0; bottom: 0; width: calc(375px * var(--s)); height: calc(844px * var(--s)); border-radius: 6px; }
+.frames iframe { border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+.desk iframe { width: 1440px; height: 900px; }
+.phone iframe { width: 375px; height: 844px; }
+figcaption { margin-top: .5rem; display: flex; flex-direction: column; }
+figcaption a { font-weight: 600; color: var(--link); }
+.note { color: var(--muted); font-size: .875rem; }
+.arrow { flex: none; width: 170px; display: flex; flex-direction: column; align-items: center; margin-top: calc(1.5rem + 450px * var(--s) - 2rem); }
+.arrow .label { font-size: .875rem; text-align: center; background: #fff; padding: 0 .25rem; margin-bottom: .25rem; }
+.ret { margin-top: .75rem; }
+.ret .label { font-size: .875rem; display: block; margin-left: 1rem; }
+.sizes { color: var(--muted); font-size: .875rem; margin-top: 1.5rem; }
+aside { flex: none; border-left: 1px solid var(--line); background: #fafafa; }
+aside details { height: 100%; }
+aside details[open] { width: 340px; padding: 1rem 1.25rem; box-sizing: border-box; }
+aside summary { font-weight: 700; cursor: pointer; }
+aside details:not([open]) { width: 2.5rem; }
+aside details:not([open]) summary { writing-mode: vertical-rl; padding: 1rem .6rem; }
+aside li { margin-bottom: .6rem; font-size: .9rem; }
+@media (max-width: 700px) { body { flex-direction: column; } aside { border-left: 0; border-top: 1px solid var(--line); } aside details[open], aside details:not([open]) { width: auto; } aside details:not([open]) summary { writing-mode: horizontal-tb; } .row { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<div class="flow">
+  <h1>Compact list: greeting settings</h1>
+  <p class="intro">The visitor opens the new settings screen, sets the greeting's name and style, saves, then goes back to the greeting.</p>
+  <p class="entry">Enters from the Greeting page (as it is today) by opening the settings address.</p>
+  <div class="row">
+    <figure class="screen">
+  <div class="step">01</div>
+  <div class="frames">
+    <a class="desk" href="greeting-settings.html"><iframe src="greeting-settings.html" title="Greeting settings" tabindex="-1"></iframe></a>
+    <a class="phone" href="greeting-settings.html"><iframe src="greeting-settings.html" title="Greeting settings (phone)" tabindex="-1"></iframe></a>
+  </div>
+  <figcaption><a href="greeting-settings.html">Greeting settings</a><span class="note">New screen</span></figcaption>
+</figure>
+    <div class="arrow"><span class="label">Edits the name, picks a style, presses “Save”</span>
+      <svg width="160" height="14" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 7H150" stroke="#111" stroke-width="2" fill="none"/><path d="M148 1L158 7L148 13Z" fill="#111"/></svg></div>
+    <figure class="screen">
+  <div class="step">02</div>
+  <div class="frames">
+    <a class="desk" href="greeting-settings.saved.html"><iframe src="greeting-settings.saved.html" title="Greeting settings (saved)" tabindex="-1"></iframe></a>
+    <a class="phone" href="greeting-settings.saved.html"><iframe src="greeting-settings.saved.html" title="Greeting settings (saved) (phone)" tabindex="-1"></iframe></a>
+  </div>
+  <figcaption><a href="greeting-settings.saved.html">Greeting settings (saved)</a><span class="note">New screen, saved state</span></figcaption>
+</figure>
+  </div>
+  <div class="ret">
+    <span class="label">Follows “Back to the greeting”, to the Greeting page as it is today, now showing “Hello, Maya!”</span>
+    <svg width="100%" height="34" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M960 2V20Q960 30 950 30H24" stroke="#111" stroke-width="2" stroke-dasharray="7 5" fill="none" vector-effect="non-scaling-stroke"/><path d="M26 24L14 30L26 36Z" fill="#111"/></svg>
+  </div>
+  <p class="sizes">Each screen is shown at desktop 1440×900 with the phone 375×844 over its lower-right corner, the two devices the approved structure names.</p>
+</div>
+<aside><details open><summary>Choices made in this prototype</summary>
+<ul><li>Direction: a compact form that reads top to bottom, like the guestbook; the style picker is a plain radio list with each style's sample wording in grey beside its name.</li><li>Save and the back link sit on one line under the form.</li><li>Look taken from the site's own plain style (the guestbook page): system font, default form controls, 40rem centred column; the site has no shell or navigation to take.</li><li>Save is drawn as a link to the saved state, since the prototype has no script; the saving and error states are drawn in the next step.</li><li>“Back to the greeting” is drawn but not a link: the Greeting page stays as it is today and has no page here.</li><li>The saved state shows a confirmation line above the form; the form keeps the saved values so the user can change them again.</li><li>Sample: name “Maya”, Friendly style selected; styles Friendly, Formal and Casual as the structure assumes.</li></ul>
+</details></aside>
+</body>
+</html>
