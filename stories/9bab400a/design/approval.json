@@ -16,6 +16,13 @@
       "actor": "Ophir Gal",
       "approvedAt": "2026-12-20T09:28:07.540934Z",
       "headSha": "f7ac0bec3990feffcd0b7cd11c5b7718e9cca043"
+    },
+    {
+      "step": "screens",
+      "decisionId": "28a55f63-270e-44a1-ac88-7ea1f3cc926d",
+      "actor": "Ophir Gal",
+      "approvedAt": "2026-12-20T09:58:56.109182Z",
+      "headSha": "c66c77753e6fd40b17a062a9634105901f6e1fcd"
     }
   ]
 }
