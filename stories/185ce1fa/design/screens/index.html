@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greeting settings — screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+main { max-width: 48rem; } h1 { text-align: left; } h2 { margin-top: 2rem; }
+ul { list-style: none; padding: 0; } li { display: flex; gap: 1.5rem; padding: .5rem 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.st { min-width: 12rem; font-weight: 600; } a { color: var(--link); }
+</style>
+</head>
+<body>
+<main>
+<h1>Greeting settings — screen set</h1>
+<p>Every state of the one new screen, each laid out for desktop (1440×900) and phone (375×844), drawn from the approved Style cards concept.</p>
+<h2>01 Greeting settings</h2>
+<p class="hint">New screen.</p>
+<ul>
+<li><span class="st">default</span><a href="greeting-settings.default.html">desktop 1440×900</a><a href="greeting-settings.default.mobile.html">phone 375×844</a></li>
+<li><span class="st">loading (saving)</span><a href="greeting-settings.loading.html">desktop 1440×900</a><a href="greeting-settings.loading.mobile.html">phone 375×844</a></li>
+<li><span class="st">error: name invalid</span><a href="greeting-settings.name-invalid.html">desktop 1440×900</a><a href="greeting-settings.name-invalid.mobile.html">phone 375×844</a></li>
+<li><span class="st">error: save failed</span><a href="greeting-settings.save-failed.html">desktop 1440×900</a><a href="greeting-settings.save-failed.mobile.html">phone 375×844</a></li>
+<li><span class="st">saved</span><a href="greeting-settings.saved.html">desktop 1440×900</a><a href="greeting-settings.saved.mobile.html">phone 375×844</a></li>
+</ul>
+<h2>Choices made</h2>
+<ul style="list-style:disc;padding-left:1.25rem">
+<li style="display:list-item;border:0">Saving: the name field, style cards and Save are disabled, Save shows a spinner and “Saving…”, and a status line says so.</li>
+<li style="display:list-item;border:0">Name invalid: drawn for an empty name, with the message under the field in the guestbook's error style; a name over 40 characters cannot be typed (the field's limit). While the field is empty, the style cards keep showing the last saved name (“Maya”).</li>
+<li style="display:list-item;border:0">Save failed: an error message above the form, choices kept, Save is the retry, as the guestbook does.</li>
+<li style="display:list-item;border:0">“Back to the greeting” is drawn but not a link: the Greeting page stays as it is today and has no page in the set.</li>
+<li style="display:list-item;border:0">Form posts to <code>/settings</code>, the address the structure assumes.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="375x844">
+<title>Greeting settings</title>
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body class="phone" data-change="new">
+<main>
+  <h1>Greeting settings</h1>
+  
+  <form method="post" action="/settings">
+  <div class="field">
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" value="Maya" maxlength="40" autocomplete="off" aria-describedby="name-hint">
+    <p class="hint" id="name-hint">Up to 40 characters.</p>
+  </div>
+  <fieldset>
+    <legend>Greeting style</legend>
+    <div class="cards"><label class="card"><input type="radio" name="style" value="friendly" checked><span class="cname">Friendly</span><span class="sample">Hello, Maya!</span></label><label class="card"><input type="radio" name="style" value="formal"><span class="cname">Formal</span><span class="sample">Good day, Maya.</span></label><label class="card"><input type="radio" name="style" value="casual"><span class="cname">Casual</span><span class="sample">Hey Maya</span></label></div>
+  </fieldset>
+  <div class="actions"><button class="btn" type="submit">Save</button><span class="back">← Back to the greeting</span></div>
+  </form>
+</main>
+</body>
+</html>
