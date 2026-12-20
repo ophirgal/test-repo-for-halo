@@ -2,7 +2,7 @@
 
 ## Hello World script
 
-Print the greeting from a Bash terminal (needs nothing beyond Bash). Usage: `bash hello_world.sh [--shout] [NAME]` — `NAME` is greeted instead of World (any later argument is ignored), and `--shout`, as the first argument, prints the greeting in upper case:
+Print the greeting from a Bash terminal (needs nothing beyond Bash). Usage: `bash hello_world.sh [--shout] [--] [NAME]` — `NAME` is greeted instead of World (any later name is ignored); `--shout`, anywhere in the arguments, prints the greeting in upper case; `--` ends the options, so a name starting with `-` can be greeted. An unknown option (such as `--loud`) prints an error and the usage to stderr and exits 2:
 
 ```bash
 bash hello_world.sh
@@ -11,13 +11,15 @@ bash hello_world.sh Maya
 # Hello, Maya!
 bash hello_world.sh --shout Maya
 # HELLO, MAYA!
+bash hello_world.sh Maya --shout
+# HELLO, MAYA!
 ```
 
 Run its automated test:
 
 ```bash
 bash test_hello_world.sh
-# OK: 25 checks passed
+# OK: 46 checks passed
 ```
 
 ## Health check (`/healthz`)

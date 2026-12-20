@@ -39,6 +39,19 @@ run_case() {
   [ "$code" -eq 0 ]; check "$name: exit code is 0 (got $code)" $?
 }
 
+# run_error_case NAME OPTION COMMAND...: run the command, then check that stdout
+# is empty, that stderr names the unknown OPTION and the usage, and that it exits 2.
+run_error_case() {
+  name=$1; option=$2; shift 2
+  printf 'hello_world.sh: unknown option: %s\nusage: hello_world.sh [--shout] [--] [NAME]\n' \
+    "$option" > "$TMP/expected"
+  ( cd "$DIR" && "$@" ) > "$TMP/out" 2> "$TMP/err"
+  code=$?
+  [ ! -s "$TMP/out" ]; check "$name: stdout is empty" $?
+  cmp -s "$TMP/expected" "$TMP/err"; check "$name: stderr names $option and the usage" $?
+  [ "$code" -eq 2 ]; check "$name: exit code is 2 (got $code)" $?
+}
+
 run_case "bash hello_world.sh" 'Hello, World!' bash "$SCRIPT"
 run_case "bash hello_world.sh foo bar" 'Hello, foo!' bash "$SCRIPT" foo bar
 run_case "env -i $CLEAN_BASH --noprofile --norc hello_world.sh" 'Hello, World!' \
@@ -51,6 +64,14 @@ run_case "bash hello_world.sh --shout Maya" 'HELLO, MAYA!' bash "$SCRIPT" --shou
 run_case "bash hello_world.sh --shout" 'HELLO, WORLD!' bash "$SCRIPT" --shout
 run_case "env -i $CLEAN_BASH --noprofile --norc hello_world.sh --shout Maya" 'HELLO, MAYA!' \
   env -i "$CLEAN_BASH" --noprofile --norc "$SCRIPT" --shout Maya
+# --shout anywhere, unknown options rejected, -- ends options, later names ignored.
+run_case "bash hello_world.sh Maya --shout" 'HELLO, MAYA!' bash "$SCRIPT" Maya --shout
+run_case "bash hello_world.sh Maya Bob" 'Hello, Maya!' bash "$SCRIPT" Maya Bob
+run_case "bash hello_world.sh -- -x" 'Hello, -x!' bash "$SCRIPT" -- -x
+run_case "bash hello_world.sh --shout -- -x" 'HELLO, -X!' bash "$SCRIPT" --shout -- -x
+run_case "bash hello_world.sh -- --shout" 'Hello, --shout!' bash "$SCRIPT" -- --shout
+run_error_case "bash hello_world.sh --loud" --loud bash "$SCRIPT" --loud
+run_error_case "bash hello_world.sh Maya --loud" --loud bash "$SCRIPT" Maya --loud
 
 if [ "$failed" -eq 0 ]; then
   echo "OK: $passed checks passed"
