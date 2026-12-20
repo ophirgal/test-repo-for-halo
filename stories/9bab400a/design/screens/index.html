@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screens · Send a greeting card</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  main { max-width: 64rem; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+  th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  thead th { font-size: 0.875rem; color: #595959; }
+  td:last-child { color: #595959; font-size: 0.875rem; }
+  li { margin: 0.4rem 0; line-height: 1.4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Send a greeting card · screens</h1>
+  <p>Every screen of the approved structure in every state it names, drawn from concept B (side by side) for desktop 1280×800 and phone 375×667. Both screens are new.</p>
+
+  <h2>01 Greeting card</h2>
+  <table>
+    <thead><tr><th>State</th><th>Desktop</th><th>Phone</th><th>What it shows</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">default</th><td><a href="greeting-card.default.html">Desktop · 1280×800</a></td><td><a href="greeting-card.default.mobile.html">Phone · 375×667</a></td><td>Empty fields, blank card preview</td></tr>
+    <tr><th scope="row">invalid input</th><td><a href="greeting-card.invalid-input.html">Desktop · 1280×800</a></td><td><a href="greeting-card.invalid-input.mobile.html">Phone · 375×667</a></td><td>Wrong email and empty From: message beside each, entries kept, preview filled</td></tr>
+    <tr><th scope="row">send failed</th><td><a href="greeting-card.send-failed.html">Desktop · 1280×800</a></td><td><a href="greeting-card.send-failed.mobile.html">Phone · 375×667</a></td><td>Message above the form, entries kept, Send tries again</td></tr>
+    </tbody>
+  </table>
+
+  <h2>02 Card sent</h2>
+  <table>
+    <thead><tr><th>State</th><th>Desktop</th><th>Phone</th><th>What it shows</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">default</th><td><a href="card-sent.default.html">Desktop · 1280×800</a></td><td><a href="card-sent.default.mobile.html">Phone · 375×667</a></td><td>The sent card, recipient name and email, Send another card, Back to the site</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Choices made in this design</h2>
+  <ul>
+    <li><strong>Look:</strong> the Guestbook's own style (<code>guestbook/page.py</code>): system-ui, the native button, hint grey #595959, error red #b00020 and its 2px red outline on a wrong field. The site has no header, logo or navigation, so neither screen has one. No font files: system-ui and, on the card, Georgia.</li>
+    <li><strong>Layout:</strong> concept B. Desktop: form and card in two equal columns on a 64rem page. Phone: one column, card above the form; on Card sent the heading and buttons come first, the card below.</li>
+    <li><strong>Errors</strong> follow the Guestbook's wording pattern: a bold one-line cause, then "Nothing was sent" and the way out. Invalid input shows a sample with a wrong email and an empty From; any field can show the same kind of message (empty To, empty or over-500-character message).</li>
+    <li><strong>Preview</strong> fills in only after a submit (no script on the site's pages): blank in default, with the kept entries in invalid input and send failed.</li>
+    <li><strong>Build:</strong> the page is a real <code>&lt;form method="post" action="/card"&gt;</code> like the Guestbook's; Send is drawn here as a link to Card sent so the gallery can be clicked through, and in the build is a submit button.</li>
+    <li><strong>"Back to the site"</strong> goes to Home page as it is today, which has no page here, so it is drawn but not linked.</li>
+    <li><strong>No other states:</strong> the inventory names no loading or empty state; the server answers the post with the next page, as the Guestbook does.</li>
+  </ul>
+</main>
+</body>
+</html>
