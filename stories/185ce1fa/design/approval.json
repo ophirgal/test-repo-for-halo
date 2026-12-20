@@ -9,6 +9,19 @@
       "approvedAt": "2026-12-20T13:16:48.865608Z",
       "messageId": "e01326ea-3c09-48ac-a3bc-a1ed588c8d7d",
       "headSha": "c6d4ab274bc0fd7a3c26315d2603bbba98704c2b"
+    },
+    {
+      "step": "prototype",
+      "actor": "Service",
+      "approvedAt": "2026-12-20T13:20:39.875836Z",
+      "messageId": "db698b6f-3f92-4a9a-81f8-ad731e13a01b",
+      "headSha": "2697a2a5e5eebf607fb18ce84a11026117bce66f",
+      "concept": {
+        "id": "style-cards",
+        "folder": "style-cards",
+        "name": "Style cards",
+        "summary": "Each style is a large card showing its greeting, so you choose by how it looks: three across on desktop, stacked on a phone."
+      }
     }
   ]
 }
