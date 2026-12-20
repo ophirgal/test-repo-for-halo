@@ -1,0 +1,14 @@
+{
+  "storyId": "a49188be-f37a-4e9f-ba6a-b812794c5b29",
+  "storyKey": "a49188be",
+  "title": "let's design a small single page logo designer tool; ask me questions about how to design it",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "Ophir Gal",
+      "approvedAt": "2026-12-20T15:59:29.172972Z",
+      "messageId": "8a48c6d2-8b8b-4d87-b28a-49cb0840f6f9",
+      "headSha": "2fcdbba5dd272cdbf66eb7c73a2df0fbdfc260da"
+    }
+  ]
+}
