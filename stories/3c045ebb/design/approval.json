@@ -1,0 +1,14 @@
+{
+  "storyId": "3c045ebb-d58d-4fad-b270-222e708f1669",
+  "storyKey": "3c045ebb",
+  "title": "e2e-v2 greeting card screen",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "e800d616-ded6-4940-8a87-949ab12cffc2",
+      "actor": "Ophir Gal",
+      "approvedAt": "2026-12-20T09:06:41.917521Z",
+      "headSha": "3bf5cf50d80df4d0cbd70443e36808b93089857a"
+    }
+  ]
+}
