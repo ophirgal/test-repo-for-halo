@@ -6,6 +6,9 @@
 DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SCRIPT="$DIR/hello_world.sh"
 
+# The default cases must not depend on the caller's environment.
+unset EXCLAIM
+
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/test_hello_world.XXXXXX") || {
   echo "FAIL: could not create a temp directory"; exit 1; }
 trap 'rm -rf "$TMP"' EXIT
@@ -35,7 +38,7 @@ run_case() {
   name=$1; shift
   ( cd "$DIR" && "$@" ) > "$TMP/out" 2> "$TMP/err"
   code=$?
-  cmp -s "$EXPECTED" "$TMP/out"; check "$name: stdout is exactly 'Hello, World!\\n'" $?
+  cmp -s "$EXPECTED" "$TMP/out"; check "$name: stdout matches expected" $?
   [ ! -s "$TMP/err" ]; check "$name: stderr is empty" $?
   [ "$code" -eq 0 ]; check "$name: exit code is 0 (got $code)" $?
 }
@@ -46,6 +49,13 @@ run_case "env -i $CLEAN_BASH --noprofile --norc hello_world.sh" \
   env -i "$CLEAN_BASH" --noprofile --norc "$SCRIPT"
 [ -x "$SCRIPT" ]; check "hello_world.sh has the executable bit" $?
 run_case "./hello_world.sh" ./hello_world.sh
+
+# EXCLAIM=1 adds two exclamation marks; any other value leaves the greeting as is.
+printf 'Hello, World!!!\n' > "$EXPECTED"
+run_case "EXCLAIM=1 bash hello_world.sh" env EXCLAIM=1 bash "$SCRIPT"
+printf 'Hello, World!\n' > "$EXPECTED"
+run_case "EXCLAIM=0 bash hello_world.sh" env EXCLAIM=0 bash "$SCRIPT"
+run_case "EXCLAIM=true bash hello_world.sh" env EXCLAIM=true bash "$SCRIPT"
 
 if [ "$failed" -eq 0 ]; then
   echo "OK: $passed checks passed"
