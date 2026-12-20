@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="1440x800">
+<title>Card sent</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .card-wrap { margin: 0 0 1.5rem; }
+  .caption { color: var(--muted); font-size: var(--small); margin: 0 0 0.5rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .send { font-weight: 600; }
+  .done { text-align: center; }
+  .done .card { text-align: left; max-width: 24rem; margin: 1.5rem auto; }
+  .actions { display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .actions .plain { color: var(--text); text-decoration: underline; cursor: default; }
+  @media (max-width: 30rem) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-change="new">
+<main class="done">
+  <h1>Card sent</h1>
+  <p>Your card is on its way to <strong>Maya Cohen</strong> at <strong>maya.cohen@example.com</strong>.</p>
+  <div class="card small">
+    <div class="head">
+    <p class="to">Dear Maya,</p>
+    <svg class="motif" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="70" cy="30" r="30" fill="#f3e2c4"/>
+      <path d="M92 8 Q74 26 70 52" stroke="var(--card-leaf)" stroke-width="2" fill="none"/>
+      <ellipse cx="80" cy="22" rx="7" ry="3.5" transform="rotate(-40 80 22)" fill="var(--card-leaf)"/>
+      <ellipse cx="74" cy="38" rx="7" ry="3.5" transform="rotate(20 74 38)" fill="var(--card-leaf)"/>
+      <circle cx="62" cy="16" r="6" fill="var(--card-accent)"/>
+      <circle cx="88" cy="44" r="4.5" fill="#e0a43a"/>
+      <circle cx="58" cy="30" r="2.5" fill="#e0a43a"/>
+    </svg>
+    </div>
+    <p class="text">Happy birthday, Maya! Thirty looks wonderful on you. Thank you for every Sunday walk and every terrible pun this year. Dinner is on me as soon as you're back from Lisbon.</p>
+    <p class="from">With love, Daniel</p>
+  </div>
+  <div class="actions">
+    <a class="button" href="greeting-card.html">Send another card</a>
+    <span class="plain" title="Leaves to the site's home page, as it is today">Back to the site</span>
+  </div>
+</main>
+</body>
+</html>

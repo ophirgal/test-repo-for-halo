@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B · One column</title>
+<meta name="description" content="one centred column: card preview on top, form beneath">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; font-family: var(--font); color: var(--text); background: #f6f6f6; }
+  .wrap { display: flex; align-items: stretch; min-height: 100vh; }
+  .flow { flex: 1; min-width: 0; padding: 24px; }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  .intro { margin: 0 0 28px; color: var(--muted); }
+  :root { --s: 0.1; }
+  @media (min-width: 700px)  { :root { --s: 0.06; } }
+  @media (min-width: 900px)  { :root { --s: 0.11; } }
+  @media (min-width: 1100px) { :root { --s: 0.17; } }
+  @media (min-width: 1300px) { :root { --s: 0.23; } }
+  @media (min-width: 1600px) { :root { --s: 0.32; } }
+  @media (min-width: 2000px) { :root { --s: 0.44; } }
+  @media (min-width: 2400px) { :root { --s: 0.56; } }
+  .row { display: grid; grid-template-columns: calc(1640px * var(--s)) 140px calc(1640px * var(--s)); align-items: start; }
+  .step { font-weight: 600; color: var(--muted); font-size: 0.875rem; margin-bottom: 6px; }
+  .thumb { position: relative; width: calc(1640px * var(--s)); height: calc(1100px * var(--s)); }
+  .frame { position: absolute; overflow: hidden; background: #fff; border: 1px solid #bbb; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .frame iframe { border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; display: block; }
+  .desk { left: 0; top: 0; width: calc(1440px * var(--s)); height: calc(800px * var(--s)); }
+  .desk iframe { width: 1440px; height: 800px; }
+  .phone { right: 0; bottom: 0; width: calc(375px * var(--s)); height: calc(844px * var(--s)); border-radius: 6px; border-color: #888; }
+  .phone iframe { width: 375px; height: 844px; }
+  .name { margin: 10px 0 2px; font-weight: 600; }
+  .name a { color: var(--text); }
+  .sub { color: var(--muted); font-size: 0.875rem; margin: 0; }
+  .arrow { align-self: center; text-align: center; padding: 0 8px; margin-top: calc(-200px * var(--s)); }
+  .arrow .label { font-size: 0.8125rem; margin-bottom: 4px; }
+  .arrow svg { display: block; width: 100%; height: 14px; }
+  .return { grid-column: 1 / -1; margin: 14px calc(820px * var(--s)) 0; height: 40px; position: relative;
+    border: 2px dashed #767676; border-top: 0; border-radius: 0 0 14px 14px; }
+  .return .label { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 0.8125rem; }
+  .return svg { position: absolute; left: -8px; top: -10px; width: 14px; height: 12px; }
+  .sizes { margin: 28px 0 0; color: var(--muted); font-size: 0.875rem; }
+  aside { flex: none; background: #fff; border-left: 1px solid var(--rule); }
+  aside details { height: 100%; }
+  aside details[open] { width: 340px; padding: 16px 20px; box-sizing: border-box; }
+  aside summary { cursor: pointer; font-weight: 600; }
+  aside details:not([open]) summary { writing-mode: vertical-rl; padding: 16px 10px; }
+  aside li { margin-bottom: 10px; font-size: 0.875rem; line-height: 1.45; }
+  aside ul { padding-left: 18px; }
+  @media (max-width: 700px) { .wrap { flex-direction: column; } aside { border-left: 0; border-top: 1px solid var(--rule); }
+    aside details[open] { width: auto; } aside details:not([open]) summary { writing-mode: horizontal-tb; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="flow">
+    <h1>Concept B · One column</h1>
+    <p class="intro">One narrow column, like the guestbook: the card comes first and the form sits beneath it. Write the card, send it, then send another one or leave for the site.</p>
+    <div class="row">
+    <div>
+      <div class="step">01</div>
+      <div class="thumb">
+        <div class="frame desk"><a href="greeting-card.html"><iframe src="greeting-card.html" title="Greeting card" tabindex="-1"></iframe></a></div>
+        <div class="frame phone"><a href="greeting-card.html"><iframe src="greeting-card.html" title="Greeting card (phone)" tabindex="-1"></iframe></a></div>
+      </div>
+      <p class="name"><a href="greeting-card.html">Greeting card</a></p>
+      <p class="sub">New screen: write the card and send it</p>
+    </div>
+    <div class="arrow">
+      <div class="label">Clicks “Send card”</div>
+      <svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 H108" stroke="#3b3b3b" stroke-width="2"/><path d="M106 1 L118 7 L106 13 Z" fill="#3b3b3b"/></svg>
+    </div>
+    <div>
+      <div class="step">02</div>
+      <div class="thumb">
+        <div class="frame desk"><a href="card-sent.html"><iframe src="card-sent.html" title="Card sent" tabindex="-1"></iframe></a></div>
+        <div class="frame phone"><a href="card-sent.html"><iframe src="card-sent.html" title="Card sent (phone)" tabindex="-1"></iframe></a></div>
+      </div>
+      <p class="name"><a href="card-sent.html">Card sent</a></p>
+      <p class="sub">New screen. “Back to the site” leaves for the Home page as it is today (no page here)</p>
+    </div>
+    <div class="return">
+      <svg viewBox="0 0 14 12" aria-hidden="true"><path d="M7 0 L14 12 H0 Z" fill="#767676"/></svg>
+      <div class="label">Clicks “Send another card”</div>
+    </div>
+    </div>
+    <p class="sizes">Each screen is shown at desktop size, 1440×800, with the phone at 375×844 on its lower-right corner, both at the same scale. These are the two layouts in the structure's Devices line.</p>
+  </div>
+  <aside><details open><summary>Choices made in this prototype</summary>
+      <ul>
+        <li><b>One column</b> at the guestbook's 40rem width. The card preview is at the top, and To and Recipient's email sit on one line under it.</li>
+        <li><b>Card sent</b> is centred: the confirmation line, a small copy of the card, then the two actions.</li>
+        <li><b>Look.</b> The site's own plain style, copied from the guestbook page: system font, native controls, 1rem padding, grey hints. Only the card has its own colours, from the one fixed card design.</li>
+        <li><b>Preview.</b> The preview updates as the visitor types. A prototype has no script, so it shows the same sample text as the fields.</li>
+        <li><b>Send card</b> goes straight to Card sent. The invalid input, sending and send-failed states are drawn in the next step.</li>
+        <li><b>Back to the site</b> on Card sent leads to the home page as it is today. The home page has no page here, so the control is drawn but is not a link.</li>
+        <li><b>No back link on Greeting card.</b> The page is reached by its own address (<code>/card</code>), and the structure names no back link, so none is drawn.</li>
+        <li><b>Character counter</b> shows "170 / 500 characters" under the message. The cap is the structure's assumption (500).</li>
+        <li><b>Sample content</b>: a birthday card from Daniel to Maya Cohen (maya.cohen@example.com).</li>
+      </ul>
+  </details></aside>
+</div>
+</body>
+</html>

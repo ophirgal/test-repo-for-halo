@@ -1,0 +1,46 @@
+/* Tokens copied from the site's own page styles (guestbook/page.py, docs/index.html),
+   plus the one fixed card design this story adds. */
+:root {
+  --font: system-ui, sans-serif;
+  --text: #000;
+  --muted: #595959;      /* .hint, time */
+  --error: #b00020;      /* .error, aria-invalid outline */
+  --rule: #ddd;          /* list separators */
+  --page: #fff;
+  --main-width: 40rem;   /* main { max-width } */
+  --space: 1rem;         /* main { padding } */
+  --gap: 0.5rem;         /* .row gap, control padding */
+  --small: 0.875rem;     /* .hint font-size */
+  /* the greeting card (one fixed design) */
+  --card-paper: #fff8ec;
+  --card-edge: #e8d7b9;
+  --card-ink: #3b2a1a;
+  --card-accent: #b8562b;
+  --card-leaf: #4f7a3a;
+}
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font); color: var(--text); background: var(--page); }
+main { padding: var(--space); max-width: var(--main-width); margin: 0 auto; }
+h1 { overflow-wrap: anywhere; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input, textarea, button { font: inherit; padding: var(--gap); }
+input, textarea { width: 100%; box-sizing: border-box; }
+textarea { resize: vertical; }
+.hint { color: var(--muted); font-size: var(--small); margin: 0.25rem 0 0; }
+.field { margin-bottom: var(--space); }
+.button { display: inline-block; font: inherit; padding: var(--gap) var(--space); color: var(--text);
+  background: #efefef; border: 1px solid #767676; border-radius: 3px; text-decoration: none; }
+.button:hover { background: #e5e5e5; }
+
+/* The card */
+.card { position: relative; background: var(--card-paper); border: 1px solid var(--card-edge);
+  border-radius: 6px; padding: 1.5rem 1.5rem 1.25rem; color: var(--card-ink);
+  box-shadow: 0 2px 8px rgba(59, 42, 26, 0.12); overflow: hidden; }
+.card .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin: -0.5rem -0.5rem -1.5rem 0; }
+.card .motif { flex: none; width: 4.5rem; height: 4.5rem; }
+.card .to { font-size: 1.25rem; font-weight: 600; margin: 0.5rem 0 0; overflow-wrap: anywhere; }
+.card .text { line-height: 1.5; margin: 0 0 1rem; white-space: pre-line; overflow-wrap: anywhere; }
+.card .from { text-align: right; font-style: italic; margin: 0; color: var(--card-accent); overflow-wrap: anywhere; }
+.card.small { padding: 1rem 1rem 0.75rem; font-size: 0.875rem; }
+.card.small .motif { width: 3rem; height: 3rem; }
+.card.small .to { font-size: 1rem; }
