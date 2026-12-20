@@ -24,3 +24,30 @@ Both findings are notes on what the developer ruled during planning. They are no
 - **F-e21de75f — no `hello` command; the acceptance line works as `bash hello_world.sh --shout Maya`.** This is intended. The developer ruled that `--shout` goes on `hello_world.sh`, and plan.md lists the `hello` alias or wrapper under "Left out". The story's acceptance output `HELLO, MAYA!` is produced by `bash hello_world.sh --shout Maya`, which `test_hello_world.sh` covers. Adding a `hello` command would go beyond the approved scope.
 
 No code changed in this round. Re-ran `bash test_hello_world.sh` → `OK: 25 checks passed`.
+
+## Build chat: `--shout` anywhere, unknown options rejected, `--`
+The developer's rulings in the story chat (a question card) change the plan's argument handling:
+- `--shout` is recognised anywhere in the arguments, not only first. The plan had "first argument only", and `Maya --shout` printed `Hello, Maya!`.
+- An unknown option (any argument that starts with `-` and has more after it, before `--`) prints `hello_world.sh: unknown option: <opt>` and the usage line to stderr, prints nothing on stdout, and exits 2. The plan had "no usage errors, always exit 0", and `--loud` printed `Hello, --loud!`.
+- `--` ends option parsing: `-- -x` → `Hello, -x!`, and `-- --shout` greets `--shout`.
+- Extra names are still ignored: `Maya Bob` → `Hello, Maya!`.
+- My choice: a lone `-` is a name, not an option (`-` → `Hello, -!`), as is usual for Unix tools.
+
+What changed:
+- `hello_world.sh`: one loop over the arguments replaces the first-argument check. The header comment and usage are updated. The upper-casing is unchanged.
+- `test_hello_world.sh`: a new `run_error_case` helper checks that stdout is empty, stderr is exact and the exit code is 2. New cases: `Maya --shout`, `Maya Bob`, `-- -x`, `--shout -- -x`, `-- --shout`, plus the error cases `--loud` and `Maya --loud`.
+- `README.md`: the usage is now `[--shout] [--] [NAME]`, with the unknown-option behaviour and a `Maya --shout` example. The check count is now 46.
+
+What I ran:
+- `bash test_hello_world.sh` → `OK: 46 checks passed`.
+- The same tests against the previous commit's script → 10 checks fail, so the new cases catch the old behaviour.
+- By hand: every case above, plus `env -i /bin/bash --noprofile --norc hello_world.sh Maya --shout` → `HELLO, MAYA!` and `""` → `Hello, World!`. `bash -n` passes, and the executable bit is kept.
+- Not verified: Bash 3.2 and `shellcheck` are still not available here.
+
+## Review findings (round 2)
+- **F-4a670a46 — no test for a lone `-` — fixed.** Added the case `bash hello_world.sh -` → `Hello, -!` (empty stderr, exit 0) to `test_hello_world.sh`, and updated the README count to 49. To check the test, I changed the option pattern from `-?*` to `-*`: the 3 checks for `-` then failed. `bash test_hello_world.sh` → `OK: 49 checks passed`.
+- **F-5e51517e — unknown options now exit 2, and `--shout` works after the name, while plan.md and HALO-128 say otherwise — left open, intended.** The developer ruled this in the build chat through a question card: `--shout` anywhere, unknown option → error and exit 2, `--` supported, extra names ignored. The section "Build chat: `--shout` anywhere, unknown options rejected, `--`" above records it. plan.md is the approved plan, and editing it is not the build's to do. **For the script's argument rules, read this log, not plan.md.** The person merging should confirm the new exit-code contract: a caller that passes an option-like argument such as `-v` now gets exit code 2 instead of `Hello, World!` with exit code 0.
+- **F-4c8f895e and F-e21de75f — left open,** for the reasons given in round 1 above: both follow the developer's planning rulings (a name is greeted; the command is `hello_world.sh`, not `hello`).
+
+## Review findings (round 3)
+The three findings still open (F-4c8f895e, F-e21de75f, F-5e51517e) are the same notes as in rounds 1 and 2. Each one records a behaviour the developer ruled on: a name is greeted; the command is `hello_world.sh`, not `hello`; `--shout` works anywhere, unknown options exit 2, and `--` ends the options. None is a defect the build can fix without overriding those rulings, so I changed no code. They are left for the person merging to confirm. The reasons are in the round 1 and round 2 sections above, and the argument rules are in the "Build chat" section, which supersedes plan.md. Re-ran `bash test_hello_world.sh` → `OK: 49 checks passed`.
