@@ -13,7 +13,7 @@ Run its automated test:
 
 ```bash
 bash test_hello_world.sh
-# OK: 13 checks passed
+# OK: 16 checks passed
 ```
 
 ## Health check (`/healthz`)
