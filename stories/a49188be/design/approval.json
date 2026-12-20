@@ -9,6 +9,19 @@
       "approvedAt": "2026-12-20T15:59:29.172972Z",
       "messageId": "8a48c6d2-8b8b-4d87-b28a-49cb0840f6f9",
       "headSha": "2fcdbba5dd272cdbf66eb7c73a2df0fbdfc260da"
+    },
+    {
+      "step": "prototype",
+      "actor": "Ophir Gal",
+      "approvedAt": "2026-12-20T16:07:27.779399Z",
+      "messageId": "84800c9b-481b-412a-ad73-3bfea4bc5933",
+      "headSha": "8970b29ba8b163f9c291b970a06598d643fc694b",
+      "concept": {
+        "id": "guided-steps",
+        "folder": "guided-steps",
+        "name": "Guided steps",
+        "summary": "Numbered steps open one at a time beside the preview, each with a Next button"
+      }
     }
   ]
 }
