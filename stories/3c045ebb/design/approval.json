@@ -9,6 +9,19 @@
       "actor": "Ophir Gal",
       "approvedAt": "2026-12-20T09:06:41.917521Z",
       "headSha": "3bf5cf50d80df4d0cbd70443e36808b93089857a"
+    },
+    {
+      "step": "prototype",
+      "decisionId": "626a5cb2-581f-4528-ab5d-c0141dde8e13",
+      "actor": "Service",
+      "approvedAt": "2026-12-20T15:20:30.832583Z",
+      "headSha": "26670906741f3fd6d8241358a5cb961cea2221ef",
+      "concept": {
+        "id": "b",
+        "folder": "b",
+        "name": "B",
+        "summary": ""
+      }
     }
   ]
 }
