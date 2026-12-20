@@ -2,18 +2,22 @@
 
 ## Hello World script
 
-Print the greeting from a Bash terminal (needs nothing beyond Bash; arguments are ignored):
+Print the greeting from a Bash terminal (needs nothing beyond Bash). Usage: `bash hello_world.sh [--shout] [NAME]` — `NAME` is greeted instead of World (any later argument is ignored), and `--shout`, as the first argument, prints the greeting in upper case:
 
 ```bash
 bash hello_world.sh
 # Hello, World!
+bash hello_world.sh Maya
+# Hello, Maya!
+bash hello_world.sh --shout Maya
+# HELLO, MAYA!
 ```
 
 Run its automated test:
 
 ```bash
 bash test_hello_world.sh
-# OK: 13 checks passed
+# OK: 25 checks passed
 ```
 
 ## Health check (`/healthz`)
