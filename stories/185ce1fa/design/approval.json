@@ -22,6 +22,13 @@
         "name": "Style cards",
         "summary": "Each style is a large card showing its greeting, so you choose by how it looks: three across on desktop, stacked on a phone."
       }
+    },
+    {
+      "step": "screens",
+      "actor": "Service",
+      "approvedAt": "2026-12-20T13:24:53.657507Z",
+      "messageId": "ceb98609-9a3f-4c49-a0ef-06f2cf0e1b69",
+      "headSha": "775f883adbc84b49ba549dc3044c59a66cb5cad1"
     }
   ]
 }
