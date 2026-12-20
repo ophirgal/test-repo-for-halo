@@ -19,7 +19,7 @@ Run its automated test:
 
 ```bash
 bash test_hello_world.sh
-# OK: 46 checks passed
+# OK: 49 checks passed
 ```
 
 ## Health check (`/healthz`)

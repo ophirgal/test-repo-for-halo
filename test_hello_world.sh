@@ -70,6 +70,7 @@ run_case "bash hello_world.sh Maya Bob" 'Hello, Maya!' bash "$SCRIPT" Maya Bob
 run_case "bash hello_world.sh -- -x" 'Hello, -x!' bash "$SCRIPT" -- -x
 run_case "bash hello_world.sh --shout -- -x" 'HELLO, -X!' bash "$SCRIPT" --shout -- -x
 run_case "bash hello_world.sh -- --shout" 'Hello, --shout!' bash "$SCRIPT" -- --shout
+run_case "bash hello_world.sh -" 'Hello, -!' bash "$SCRIPT" -
 run_error_case "bash hello_world.sh --loud" --loud bash "$SCRIPT" --loud
 run_error_case "bash hello_world.sh Maya --loud" --loud bash "$SCRIPT" Maya --loud
 
