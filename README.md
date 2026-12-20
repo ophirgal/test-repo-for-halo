@@ -7,14 +7,7 @@ Print the greeting from a Bash terminal (needs nothing beyond Bash; arguments ar
 ```bash
 bash hello_world.sh
 # Hello, World!
-NAME=Alice bash hello_world.sh
-# Hello, Alice!
 ```
-
-The optional `NAME` environment variable sets who is greeted. Some environments
-already export `NAME` (WSL sets it to the hostname, for example); there, plain
-`bash hello_world.sh` greets that value. Use `env -u NAME bash hello_world.sh`
-to get `Hello, World!`.
 
 Run its automated test:
 
