@@ -1,0 +1,9 @@
+{
+  "storyId": "d6ed56a8-d6fb-46d1-9120-24268fce3c8d",
+  "storyKey": "d6ed56a8",
+  "title": "remove hardcoded fields/values of jira issues halo creates",
+  "decisionId": "b842909f-e664-4fc9-864b-89690a5ca828",
+  "actor": "auto-mode",
+  "approvedAt": "2026-12-22T22:04:53Z",
+  "planHeadSha": "64dfe656aac42ec260f0bd6c685f7cc55ba8fdd3"
+}
