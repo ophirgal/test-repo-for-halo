@@ -5,80 +5,139 @@
 The story asks for a small change to Halo's New page (`/new`): rename the
 toggle's "Claude" option to "Chat", make it the first option and the one New
 opens on, and put "Design" before "Development". A Chat session's row in the
-sidebar should use the message icon Halo already uses. The frontend MR should
-show Playwright screenshots of the change.
+sidebar should use the message icon Halo already uses. The developer also
+asked, in the planning chat, that the story type's value change from `claude`
+to `chat`, in this story.
 
-Only `harel-pdlc-frontend` changes. No backend, agent or infra change: the
-story type stays `claude` on the wire, and only the label shown changes.
+Two repositories change: `harel-pdlc-frontend` and `harel-pdlc-backend`.
+The agent does not: it never reads this story type (its own story types are a
+backlog's `development` / `design`), and the agent wire contract does not carry
+it, so `agent-wire.json` does not move. Both documents were searched for the
+literal: `agent-wire.json` holds `"claude"` only as `PHASE_CLAUDE` (the
+session phase, not the story type) and the model ids, and
+`docs/api/openapi.json` holds no `claude` at all (no enum, no example). So
+`docs/api/openapi.json` and the frontend's vendored contract do not move.
+
+## The change — harel-pdlc-backend
+
+1. **`internal/domain/feature.go`**: `StoryTypeClaude StoryType = "claude"`
+   becomes `StoryTypeChat StoryType = "chat"`. Rename every use of the Go
+   constant: `feature.go`, `decision.go`, `internal/httpapi/story_create.go`,
+   `internal/store/postgres_archive_sweep.go`, `internal/store/postgres_kpi.go`.
+   Also update `story_create.go`'s 400 message to
+   `type must be "development", "design" or "chat"`. `KnownStoryType` then
+   refuses `claude`, so a create with `"type":"claude"` is a 400.
+2. **`internal/store/migrations.sql`**: append a dated, idempotent statement,
+   in the file's style (a comment, then a `Reversal:` line):
+   `UPDATE features SET story_type = 'chat' WHERE story_type = 'claude';`
+   Its reversal is the opposite UPDATE. The file is replayed on every start,
+   and a second run changes nothing. `features.story_type` is the only place
+   the value is stored: no other table has a story-type column (the archive
+   sweep and the KPI query read `features.story_type`), and the
+   Temporal input of a Chat session (`ClaudeSessionInput`) carries only the
+   feature id and the task queue, so a running session is not affected.
+3. **Tests:** rename the constant in the tests that use it
+   (`internal/httpapi/claude_session_test.go`, which posts
+   `"type":"claude"` and must post `"chat"`;
+   `internal/workflow/claude_session_test.go`;
+   `internal/store/postgres_kpi_test.go`;
+   `internal/store/postgres_archive_sweep_test.go`). Add one store test that a
+   row stored as `claude` reads back as `chat` after the migration's replay,
+   following how `postgres_decisions_test.go` replays `migrations.sql`.
+4. **Docs (same change, per `AGENTS.md`):** say `chat` instead of `claude`
+   for the story type in `docs/workflows/claude-session.md` (line ~37),
+   `docs/api/endpoints.md` (`POST /api/features`, `POST /{id}/start`),
+   `docs/api/frontend-api-contract.md` (`POST /api/features`) and
+   `docs/architecture/persistence.md` (`story_type` values).
 
 ## The change — harel-pdlc-frontend
 
-1. **`src/halo/workspace/newItemModel.ts`**
-   - `NEW_FLOW_LABELS.claude` = `'Chat'`.
-   - `newFlows()` returns the flows in the new order: `claude` first, then
-     `product`, then `design`, then `development`. Who sees which flow does not
-     change.
+1. **`src/lib/types.ts`**: `StoryType = 'development' | 'design' | 'chat'`.
+   tsc (`npm run lint`) then shows every place that compares with `'claude'`.
+   Today those are `newItemModel.ts`, `StoryTypeBadge.tsx`,
+   `workspaceModel.ts` (`itemVisibleInView`, `parseStoryType`) and
+   `WorkspaceConversation.tsx`. Change each one to `'chat'`.
+2. **`src/halo/workspace/newItemModel.ts`**
+   - Change the labels' key to `chat: 'Chat'`.
+   - `newFlows()` returns the flows in the new order: `chat`, `product`,
+     `design`, `development`. Who sees which flow does not change.
    - Update the header comment to match.
-2. **`src/halo/preferences/defaultWorkItem.ts`**: `WORK_ITEMS` keeps its
-   order. The default comes from `newFlows()` (`flows[0]`), not from
-   `WORK_ITEMS`. Only fix its comments: drop "New's toggle order" and say that
-   with nothing stored New opens on Chat. In `DefaultWorkItemPreference.tsx`,
-   only the comment changes (list Chat). The segment shows "Chat" through
-   `NEW_FLOW_LABELS`.
-3. **`src/halo/workspace/NewEpicPage.tsx`**: no logic change. With nothing
-   stored, it already opens on `flows[0]`, which is now Chat. Update the
-   comments that say Product is the default.
-4. **`src/halo/sidebar/HaloSidebar.tsx`** (row icon, around line 964): a story
-   row with `type === 'claude'` shows lucide `MessageSquare` (the icon already
-   used in `Workspace.tsx`, `WorkspaceFeedbackDialog.tsx` and `DevTracker.tsx`;
-   Halo's only other message icon is `MessageCircleQuestion`, a question mark,
-   not a chat) with
-   `className="halo-type-icon"` and `aria-hidden`. Every other row keeps
-   `<WorkItemTypeIcon kind={workItemKind(item)} />`. The existing
-   `.halo-type-icon` rule handles size and stroke, and the icon takes the
-   text colour (`currentColor`). No new CSS.
-5. **Docs sync:** if a `docs/` page lists the toggle order, the label or the
-   sidebar icon in a `Source of truth` header that covers these files, update
-   it (per `AGENTS.md`).
+3. **`src/halo/preferences/defaultWorkItem.ts`**
+   - `WORK_ITEMS` becomes `['chat', 'product', 'design', 'development']`, the
+     toggle's new order, as its comment says it is ("New's toggle order").
+   - `read()` maps a stored `'claude'` to `'chat'`. One line, with a comment
+     saying it is the value saved before the rename. Without it, every person
+     who picked Claude would hit a `console.error` (relayed to the API logs)
+     on every render.
+   - Fix the comments to say that with nothing stored New opens on Chat.
+   - In `DefaultWorkItemPreference.tsx`, only the comment changes.
+4. **`src/halo/workspace/NewEpicPage.tsx`**
+   - Change the `FLOW_COPY` key `claude` to `chat`.
+   - No logic change: with nothing stored, New opens on `flows[0]`, which is
+     now Chat.
+   - Update the comments that say Product is the default.
+5. **`src/halo/sidebar/HaloSidebar.tsx`** (the row icon, around line 964):
+   - A story row with `type === 'chat'` shows lucide `MessageSquare` with
+     `className="halo-type-icon"` and `aria-hidden`.
+   - `MessageSquare` is the icon already used in `Workspace.tsx`,
+     `WorkspaceFeedbackDialog.tsx` and `DevTracker.tsx`. Halo's only other
+     message icon is `MessageCircleQuestion`, a question mark, not a chat.
+   - Every other row keeps `<WorkItemTypeIcon kind={workItemKind(item)} />`.
+   - The existing `.halo-type-icon` rule handles size and stroke, and the icon
+     takes the text colour. No new CSS.
+6. **Docs:** say `chat` instead of `claude` for the story type in
+   `docs/architecture.md` (~line 834), plus any `docs/` page whose `Source of
+   truth` covers the files above.
 
 ## Decisions
 
-- **"Default" keeps the stored preference.** A person who picked a Default
-  Work Item in User Preferences still gets their pick. Chat is the default
-  only when nothing is stored, or when the stored pick is not offered to them.
-  This is the existing design. Only an explicit click in User Preferences
-  writes `halo:defaultWorkItem` (`setDefaultWorkItem` has one caller,
-  `DefaultWorkItemPreference.tsx`), and New never stores the last flow used.
-- **Only the user-facing label is renamed.** The `claude` value (StoryType,
-  the API, localStorage `halo:defaultWorkItem`) stays the same, so no contract
-  change and existing stored preferences keep working.
+- **The rename covers the story type's value only.** The status value
+  `claude_idle` (the frontend only types it; no chip, filter or label shows
+  it), the session phase and role `claude`
+  (`agent.PhaseClaude`, `RoleClaude`, on the agent wire), and code names such
+  as `ClaudeSessionWorkflow`, `ClaudeSessionPane` and `IsClaudeSession` stay
+  as they are. Renaming them would change the agent contract and Temporal
+  workflow names. No one sees them, and they are not the story type.
+- **No dual value.** The backend accepts only `chat` after the change, and
+  the migration moves every row. So this backend and this frontend run only
+  as a pair. An old frontend's Chat create gets a 400 from the new backend,
+  and a new frontend refuses an old backend's `claude` rows (`parseStoryType`
+  throws). The commit message in each repository and the implementation
+  log say this as a fact, for whoever deploys.
+- **A saved Default Work Item still wins.** Only an explicit click in User
+  Preferences writes `halo:defaultWorkItem`, and New never stores the last
+  flow used. Someone who picked one keeps opening New on it; Chat is the
+  default for everyone else.
 - **The icon change is sidebar-only.** `WorkItemTypeIcon` and `workItemKind`
   stay as they are, so All Items, the Infra page and the sidebar's
   "Archive story" label do not change.
 
 ## Tests
 
-- **Unit**, `tests/unit/newItemModel.test.ts`: update the expected orders.
-  For example, `newFlows(both, 'po-dev')` →
-  `['claude', 'product', 'design', 'development']`, PO → `['claude', 'product']`,
-  dev → `['claude', 'design', 'development']`. Rename "Claude" to "Chat" in the
-  test titles.
-- **Component** (Playwright):
-  - `e2e/new-item.component.spec.ts`: segments read
-    `['Chat', 'PRD and Stories', 'Design', 'Development']`; Chat is checked by
-    default.
-  - Any spec that relied on PRD and Stories (or Development) being preselected
-    now clicks that radio first. Checking a story-flow spec with no product
-    flow: the default is now Chat, not Development. Search for specs that
-    reach `/new` and then create without picking a flow, in
-    `new-item`, `halo-workspace*`, `halo-workspace-create-epic-gate`
-    and `halo-access`.
+- **Backend:** `make fmt vet test` (the gates in its `CLAUDE.md`), including
+  the renamed tests and the new migration-replay test.
+- **Frontend unit**, `npm run test:unit`:
+  - `tests/unit/newItemModel.test.ts`: the new orders, for example
+    `newFlows(both, 'po-dev')` → `['chat', 'product', 'design', 'development']`,
+    PO → `['chat', 'product']`, dev → `['chat', 'design', 'development']`.
+    Rename "Claude" to "Chat" in the test titles.
+  - `'claude'` → `'chat'` in the fixtures of `workspace.test.ts`,
+    `workspace-work-list.test.ts` and `notifications.test.ts`.
+- **Frontend component** (Playwright):
+  - `e2e/new-item.component.spec.ts`: the segments read
+    `['Chat', 'PRD and Stories', 'Design', 'Development']`, and Chat is
+    checked by default.
+  - Any spec that relied on PRD and Stories (or Development) being picked by
+    default now clicks that option first. Look in `new-item`,
+    `halo-workspace*`, `halo-workspace-create-epic-gate` and `halo-access`.
   - `e2e/halo-access.component.spec.ts`: `['Chat', 'Design', 'Development']`.
-  - `e2e/sidebar.component.spec.ts`: add one assertion that a `claude` story
-    row's icon is the message icon (`svg.lucide-message-square` in the row)
-    and that a development story row keeps the bookmark (`.halo-type-icon--story`).
-- Run the unit layer and the touched component specs only
-  (`npm run test:pod -- <specs>` in the pod), plus `npm run lint`.
+  - `e2e/workspace-claude-session.component.spec.ts`: its stubs say
+    `type: 'chat'`, and it posts `type: 'chat'`.
+  - `e2e/sidebar.component.spec.ts`: one assertion that a `chat` story row
+    shows the message icon (`svg.lucide-message-square`) and a development
+    row keeps the bookmark (`.halo-type-icon--story`).
+- Also run `npm run lint`. For the component layer, run only the touched
+  specs (`npm run test:pod -- <specs>` in the pod).
 
 ## Screenshots
 
@@ -95,23 +154,21 @@ in Halo, next to the merge requests.
 
 ## Departures from the story
 
-- **Screenshots are in Halo, not in the GitHub MR.** The story asks for them
-  "in the frontend MR". The build cannot edit the MR description (the platform
-  writes it from fixed steps and does not embed screenshots), and the build's
-  screenshot folder is never committed. So the screenshots show in the story's
-  Screenshots group in Halo. The developer confirmed this (Halo's
-  Screenshots panel), so no PNG is committed.
-- **The rename reaches User Preferences too.** The toggle and the Default
-  Work Item preference share `NEW_FLOW_LABELS`, so that preference also
-  reads "Chat". Its options keep their old order (Product, Development,
-  Design, Chat), so they no longer match New's toggle. The "CLAUDE" badge,
-  the Chat session's placeholder and lead copy ("Ask Claude…", "An open chat
-  with Claude…") and code comments stay as they are.
-- **A saved Default Work Item still wins.** Someone who picked one in User
-  Preferences keeps opening New on it; Chat is the default for everyone
-  else.
+- **The story type's value is renamed too (`claude` → `chat`).** The
+  developer asked for this in the planning chat. It adds the backend change
+  and a data migration.
+- **Screenshots are in Halo, not in the GitHub MR.** The developer chose
+  Halo's Screenshots panel. The build cannot edit the MR description, and
+  the screenshot folder is never committed.
+- **The change reaches User Preferences too.** The toggle and the Default
+  Work Item preference share their labels and their order, so that
+  preference also reads Chat · PRD and Stories · Design · Development.
+- **Some "Claude" wording stays.** The "CLAUDE" badge and the Chat session's
+  placeholder and lead copy ("Ask Claude…", "An open chat with Claude…") are
+  not changed.
 
 ## Left out
 
-- No backend, agent or wire change, since `StoryType` stays `claude`.
-- No migration of stored Default Work Item values.
+- The agent and the agent wire contract: they do not carry this value.
+- `claude_idle`, the `claude` phase and role, and the Go and TS identifiers
+  named after Claude (see Decisions).
