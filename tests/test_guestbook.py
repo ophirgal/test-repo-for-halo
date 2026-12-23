@@ -524,28 +524,37 @@ class RegressionTest(GuestbookHTTPTestCase):  # C16, AC 11, AC 12
         self.assertFalse(os.path.exists(os.path.dirname(missing)))
 
 
+def script_whitespace():
+    """The set of characters the counter script trims, read from its regex class."""
+    cls = re.compile(re.search(r"var ws = /(\[[^\]]+\])/;", gb_page.SCRIPT).group(1))
+    return {chr(c) for c in range(0x110000) if cls.fullmatch(chr(c))}
+
+
+SCRIPT_WS = "".join(sorted(script_whitespace()))
+
+
 def script_count(value):
     """The counter script's count, emulated: CRLF to one space, trim its class, code points."""
-    ws = re.search(r"var edges = /\^\[([^\]]+)\]", gb_page.SCRIPT).group(1)
-    edges = re.compile(f"^[{ws}]+|[{ws}]+$")
-    return len(edges.sub("", value.replace("\r\n", " ")))
+    return len(value.replace("\r\n", " ").strip(SCRIPT_WS))
 
 
 class CounterTest(unittest.TestCase):  # story d629f9d6: live character counter
     def test_whitespace_class_is_pythons_isspace(self):
-        ws = re.search(r"var edges = /\^\[([^\]]+)\]", gb_page.SCRIPT).group(1)
-        self.assertIn(f"[{ws}]+$/g", gb_page.SCRIPT)  # the same class at both ends
-        cls = re.compile(f"[{ws}]")
-        script_set = {chr(c) for c in range(0x110000) if cls.fullmatch(chr(c))}
         python_set = {chr(c) for c in range(0x110000) if chr(c).isspace()}
-        self.assertEqual(script_set, python_set)
+        self.assertEqual(set(SCRIPT_WS), python_set)
+        self.assertTrue(all(ord(c) < 0x10000 for c in python_set))  # one UTF-16 unit each
+
+    def test_trim_is_linear_not_anchored_regex(self):  # finding F-8836062f
+        self.assertIn("while (start < end && ws.test(text.charAt(start))) start++;", gb_page.SCRIPT)
+        self.assertIn("while (end > start && ws.test(text.charAt(end - 1))) end--;", gb_page.SCRIPT)
+        self.assertNotRegex(gb_page.SCRIPT, r"\]\+\$")
 
     def test_count_matches_server(self):
         cases = [
             "", "abc", "  abc  ", "\tabc\t", "\xa0abc\xa0", "\u3000abc\u3000", "\x85abc\x85",
             "\x1fabc\x1f", "\ufeffabc\ufeff", "a b", "😀" * 3, "שלום עולם", "👩‍👩‍👧",
             "one\ntwo\r\nthree\rfour", "\r\n a \r\n", "a\r\nb", "a\u2028b\x0bc",
-            "x" * 200, "x" * 201, " " + "x" * 200 + " ", "😀" * 201, "   ",
+            "x" * 200, "x" * 201, " " + "x" * 200 + " ", "😀" * 201, "   ", "a" + " " * 1000 + "b",
         ]
         for value in cases:
             with self.subTest(value=value):

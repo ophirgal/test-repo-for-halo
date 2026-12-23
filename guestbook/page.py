@@ -51,6 +51,9 @@ WS_CLASS = r"\t\n\v\f\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u2
 # The live "N / MAX_LEN" counter: counts like message.check() (line breaks to
 # one space, trimmed, code points); above MAX_LEN it turns red and Send is
 # disabled. It builds its own element, so without JavaScript there is none.
+# The ends are trimmed with index loops, not an anchored regex like /[ws]+$/,
+# which is quadratic on a long whitespace run inside the text. Every
+# whitespace character is in the BMP, so testing one UTF-16 unit is enough.
 SCRIPT = """
 (function () {
   var field = document.getElementById("message");
@@ -60,9 +63,13 @@ SCRIPT = """
   count.className = "count";
   count.id = "message-count";
   row.parentNode.insertBefore(count, row.nextSibling);
-  var edges = /^[@WS@]+|[@WS@]+$/g;
+  var ws = /[@WS@]/;
   function update() {
-    var n = Array.from(field.value.replace(/\\r\\n/g, " ").replace(edges, "")).length;
+    var text = field.value.replace(/\\r\\n/g, " ");
+    var start = 0, end = text.length;
+    while (start < end && ws.test(text.charAt(start))) start++;
+    while (end > start && ws.test(text.charAt(end - 1))) end--;
+    var n = Array.from(text.slice(start, end)).length;
     count.textContent = n + " / @MAX@";
     count.classList.toggle("over", n > @MAX@);
     button.disabled = n > @MAX@;
