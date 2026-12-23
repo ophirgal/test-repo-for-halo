@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="compact name field, bold name byline above each message">
+<title>Concept B · Byline</title>
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body>
+<div class="wf">
+<section class="flow">
+  <h1>Concept B · Byline</h1>
+  <p class="intro">A visitor signs the guestbook with an optional name and a message, then sees the entry at the top of the list.</p>
+  <div class="step">
+    <div class="num">01</div>
+    <a class="thumb" href="guestbook.html"><iframe src="guestbook.html" title="Guestbook"></iframe></a>
+    <div class="loopw">
+    <svg class="loop" viewBox="0 0 400 44" aria-hidden="true">
+      <path d="M380,0 L380,30 Q380,40 370,40 L30,40 Q20,40 20,30 L20,3" fill="none" stroke="#0b57d0" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+      <path d="M14,10 L20,2 L26,10" fill="none" stroke="#0b57d0" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="looplabel">Presses “Send”: entry added, same page reloads</span>
+    </div>
+    <a class="name" href="guestbook.html">Guestbook</a>
+    <p class="delta">Compact optional name field with “Anonymous” as its placeholder; name in bold as a small byline above each message.</p>
+  </div>
+  <p class="sizes">Shown at desktop 1280×800, the only device the approved structure names.</p>
+</section>
+<aside><details open><summary>Choices made in this prototype</summary><ul><li>The name field is compact (about a name’s width) above “Your message”, labelled “Name” with “Anonymous” as its placeholder, so leaving it empty explains itself.</li><li>Each entry shows the name in bold on a small byline line above the message (per the designer’s feedback); an entry without a name shows “Anonymous” in grey, not bold.</li><li>Name is optional, one line, at most 50 characters: the field stops longer input, so there is no name error.</li><li>Pressing Send reloads the same Guestbook page; in the prototype “Send” links back to it (no script). A valid message adds the entry at the top of “Latest messages”.</li><li>The message-error state (name kept in its field) is not drawn here: the journey stays on the same page, so the next step draws it.</li><li>Everything else is copied word for word from guestbook/page.py, including its styles; the only addition outside the change is the “Back to the flow” link for the prototype.</li><li>Font: the product's system-ui stack, no font files.</li></ul></details></aside>
+</div>
+</body>
+</html>
