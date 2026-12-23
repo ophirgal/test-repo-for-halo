@@ -1,9 +1,13 @@
 """Render the /guestbook page: one full HTML document for every state.
 
 Every message and the kept field value are HTML-escaped here, on output.
-The page carries no script; the look follows the site's plain style.
+The only script is the inline character counter (``SCRIPT``), allowed by its
+CSP hash (``SCRIPT_HASH``); without JavaScript the page works the same and
+shows no counter. The look follows the site's plain style.
 """
 
+import base64
+import hashlib
 import html
 
 from .message import EMPTY, MAX_LEN, TOO_LONG
@@ -20,6 +24,8 @@ STYLE = """\
   input[aria-invalid="true"] { outline: 2px solid #b00020; }
   .hint, .empty, time { color: #595959; font-size: 0.875rem; }
   .error { color: #b00020; overflow-wrap: anywhere; }
+  .count { color: #595959; font-size: 0.875rem; margin: 0.25rem 0 0; }
+  .count.over { color: #b00020; }
   ol { list-style: none; margin: 0; padding: 0; }
   li { display: flex; gap: 1rem; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #ddd; }
   .msg { min-width: 0; overflow-wrap: anywhere; }
@@ -36,6 +42,36 @@ ERRORS = {
     ),
 }
 EMPTY_LINE = "No messages yet. Be the first to leave one."
+
+# Python's str.isspace() characters, which str.strip() removes: the counter
+# trims exactly these (JS trim() differs: it strips U+FEFF and keeps
+# U+001C-U+001F and U+0085).
+WS_CLASS = r"\t\n\v\f\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000"
+
+# The live "N / MAX_LEN" counter: counts like message.check() (line breaks to
+# one space, trimmed, code points); above MAX_LEN it turns red and Send is
+# disabled. It builds its own element, so without JavaScript there is none.
+SCRIPT = """
+(function () {
+  var field = document.getElementById("message");
+  var row = field.parentNode;
+  var button = row.querySelector("button");
+  var count = document.createElement("p");
+  count.className = "count";
+  count.id = "message-count";
+  row.parentNode.insertBefore(count, row.nextSibling);
+  var edges = /^[@WS@]+|[@WS@]+$/g;
+  function update() {
+    var n = Array.from(field.value.replace(/\\r\\n/g, " ").replace(edges, "")).length;
+    count.textContent = n + " / @MAX@";
+    count.classList.toggle("over", n > @MAX@);
+    button.disabled = n > @MAX@;
+  }
+  field.addEventListener("input", update);
+  update();
+})();
+""".replace("@WS@", WS_CLASS).replace("@MAX@", str(MAX_LEN))
+SCRIPT_HASH = "sha256-" + base64.b64encode(hashlib.sha256(SCRIPT.encode("utf-8")).digest()).decode("ascii")
 
 def _esc(text):
     return html.escape(text, quote=True)
@@ -89,6 +125,7 @@ def render(records, error=None, value="", length=0):
         '      <button type="submit">Send</button>\n'
         "    </div>\n"
         f"{under}"
+        f"    <script>{SCRIPT}</script>\n"
         "  </form>\n"
         '  <section aria-labelledby="latest">\n'
         '  <h2 id="latest">Latest messages</h2>\n'
@@ -100,5 +137,5 @@ def render(records, error=None, value="", length=0):
     )
     return page.encode("utf-8")
 
-__all__ = ["render", "EMPTY_LINE", "ERRORS"]
+__all__ = ["render", "EMPTY_LINE", "ERRORS", "SCRIPT", "SCRIPT_HASH"]
 

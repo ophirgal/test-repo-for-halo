@@ -26,6 +26,9 @@ Guestbook (SCRUM-126, package ``guestbook``), backed by the JSON Lines file
                           /guestbook when saved, 400 with the page in an error
                           state when empty or over 200 characters (never cut)
 
+The page shows a live "N / 200" counter under the field (its one inline
+script, allowed by a CSP hash); without JavaScript there is no counter.
+
 The path is matched exactly (a query string is ignored). A POST also answers
 400 (bad Content-Length or UTF-8), 413 (over 64 KiB, unread), 415 (not a
 form) and 500 (file unwritable; its directory is never created). ``POST`` to
@@ -94,8 +97,10 @@ HEALTH_BODY = b'{"status": "ok"}'
 GUESTBOOK_ROUTE = "/guestbook"
 DEFAULT_GUESTBOOK_PATH = "./guestbook.jsonl"
 FORM_TYPE = "application/x-www-form-urlencoded"
+# The page's one inline script (its character counter) is allowed by hash only.
 GUESTBOOK_CSP = (
-    "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; "
+    f"default-src 'none'; script-src '{guestbook.page.SCRIPT_HASH}'; "
+    "style-src 'unsafe-inline'; form-action 'self'; "
     "base-uri 'none'; frame-ancestors 'none'"
 )
 

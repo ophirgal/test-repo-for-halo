@@ -1,7 +1,9 @@
 """SCRUM-126 — the /guestbook page: message rules, file store, page and HTTP route."""
 
 import contextlib
+import base64
 import datetime
+import hashlib
 import http.client
 import io
 import json
@@ -17,6 +19,7 @@ from unittest import mock
 
 import guestbook
 import serve
+from guestbook import page as gb_page
 from guestbook import store as gb_store
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,6 +39,14 @@ def local_text(when):
 
 def list_items(page):
     return re.findall(r'<li><span class="msg" dir="auto">(.*?)</span><time datetime="([^"]+)">([^<]+)</time></li>', page)
+
+
+SCRIPT_TAG = f"<script>{gb_page.SCRIPT}</script>"
+
+
+def without_counter(page):
+    """The page with the counter script removed: what is left has no script."""
+    return page.replace(SCRIPT_TAG, "", 1)
 
 
 def field_value(page):
@@ -147,8 +158,11 @@ class PageTest(unittest.TestCase):  # C2, C3, C4, C7, C8, C10, C14, C15
         self.assertEqual(positions, sorted(positions))
         self.assertIn('<form method="post" action="/guestbook">', page)
         self.assertEqual(page.count("<input"), 1)
-        for banned in ("maxlength", "<script", 'href="/"', "/jungle", "<a "):
+        for banned in ("maxlength", 'href="/"', "/jungle", "<a "):
             self.assertNotIn(banned, page.lower())
+        self.assertEqual(page.count("<script"), 1)
+        self.assertIn(SCRIPT_TAG, page)
+        self.assertNotIn("<script", without_counter(page))
 
     def test_times_and_direction(self):
         records = [gb_store.Record(at(30), "b"), gb_store.Record(at(1), "a")]
@@ -181,7 +195,7 @@ class PageTest(unittest.TestCase):  # C2, C3, C4, C7, C8, C10, C14, C15
     def test_escaping(self):
         page = self.render([gb_store.Record(at(1), XSS)], error=guestbook.EMPTY, value='"><script>x</script>')
         self.assertNotIn("<b>", page)
-        self.assertNotIn("<script", page)
+        self.assertNotIn("<script", without_counter(page))
         self.assertIn("&lt;b&gt;שלום&lt;/b&gt;&lt;script&gt;alert(1)&lt;/script&gt;", page)
         self.assertIn('value="&quot;&gt;&lt;script&gt;x&lt;/script&gt;"', page)
 
@@ -276,7 +290,8 @@ class GuestbookHTTPTest(GuestbookHTTPTestCase):
             self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
             csp = headers["Content-Security-Policy"]
             self.assertIn("default-src 'none'", csp)
-            self.assertNotIn("script-src", csp)
+            script_src = re.search(r"script-src ([^;]*)", csp).group(1)
+            self.assertEqual(script_src, f"'{gb_page.SCRIPT_HASH}'")
             self.assertEqual(int(headers["Content-Length"]), len(body))
             hstatus, hheaders, hbody = self.request("HEAD", path)
             self.assertEqual((hstatus, hbody), (200, b""))
@@ -371,10 +386,10 @@ class GuestbookHTTPTest(GuestbookHTTPTestCase):
         page = self.page()
         self.assertEqual(list_items(page)[0][0], "&lt;b&gt;שלום&lt;/b&gt;&lt;script&gt;alert(1)&lt;/script&gt;")
         self.assertNotIn("<b>", page)
-        self.assertNotIn("<script", page)
+        self.assertNotIn("<script", without_counter(page))
         status, _, body = self.post('"' + "<script>" * 30)
         self.assertEqual(status, 400)
-        self.assertNotIn("<script", body.decode())
+        self.assertNotIn("<script", without_counter(body.decode()))
         self.assertTrue(field_value(body.decode()).startswith("&quot;&lt;script&gt;"))
 
     def test_restart_keeps_order_and_times(self):  # C11, AC 9
@@ -507,6 +522,68 @@ class RegressionTest(GuestbookHTTPTestCase):  # C16, AC 11, AC 12
                                 capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertFalse(os.path.exists(os.path.dirname(missing)))
+
+
+def script_count(value):
+    """The counter script's count, emulated: CRLF to one space, trim its class, code points."""
+    ws = re.search(r"var edges = /\^\[([^\]]+)\]", gb_page.SCRIPT).group(1)
+    edges = re.compile(f"^[{ws}]+|[{ws}]+$")
+    return len(edges.sub("", value.replace("\r\n", " ")))
+
+
+class CounterTest(unittest.TestCase):  # story d629f9d6: live character counter
+    def test_whitespace_class_is_pythons_isspace(self):
+        ws = re.search(r"var edges = /\^\[([^\]]+)\]", gb_page.SCRIPT).group(1)
+        self.assertIn(f"[{ws}]+$/g", gb_page.SCRIPT)  # the same class at both ends
+        cls = re.compile(f"[{ws}]")
+        script_set = {chr(c) for c in range(0x110000) if cls.fullmatch(chr(c))}
+        python_set = {chr(c) for c in range(0x110000) if chr(c).isspace()}
+        self.assertEqual(script_set, python_set)
+
+    def test_count_matches_server(self):
+        cases = [
+            "", "abc", "  abc  ", "\tabc\t", "\xa0abc\xa0", "\u3000abc\u3000", "\x85abc\x85",
+            "\x1fabc\x1f", "\ufeffabc\ufeff", "a b", "😀" * 3, "שלום עולם", "👩‍👩‍👧",
+            "one\ntwo\r\nthree\rfour", "\r\n a \r\n", "a\r\nb", "a\u2028b\x0bc",
+            "x" * 200, "x" * 201, " " + "x" * 200 + " ", "😀" * 201, "   ",
+        ]
+        for value in cases:
+            with self.subTest(value=value):
+                self.assertEqual(script_count(value), guestbook.check(value)[2])
+
+    def test_script_uses_limit_and_disables_send(self):
+        for needle in ('" / 200"', "n > 200", "Array.from", "button.disabled = n > 200",
+                       'classList.toggle("over"', 'addEventListener("input"', 'id = "message-count"'):
+            self.assertIn(needle, gb_page.SCRIPT)
+        self.assertNotIn("trim(", gb_page.SCRIPT)
+        self.assertRegex(gb_page.STYLE, r"\.count\.over \{ color: #b00020; \}")
+
+    def test_no_counter_without_javascript(self):
+        for kw in ({}, {"error": guestbook.TOO_LONG, "value": "x" * 230, "length": 230}):
+            page = without_counter(guestbook.render([], **kw).decode("utf-8"))
+            self.assertNotIn("message-count", page)
+            self.assertNotIn("/ 200", page)
+            self.assertNotIn("<noscript", page)
+
+    def test_script_inside_form_after_field(self):
+        page = guestbook.render([]).decode("utf-8")
+        self.assertLess(page.index('id="message-hint"'), page.index(SCRIPT_TAG))
+        self.assertLess(page.index(SCRIPT_TAG), page.index("</form>"))
+
+
+class CounterHTTPTest(GuestbookHTTPTestCase):  # story d629f9d6
+    def test_csp_hash_matches_served_script(self):
+        self.start()
+        for status_wanted, (status, headers, body) in (
+            (200, self.request("GET", "/guestbook")),
+            (400, self.post("x" * 201)),
+        ):
+            self.assertEqual(status, status_wanted)
+            page = body.decode("utf-8")
+            scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
+            self.assertEqual(len(scripts), 1)
+            digest = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode()
+            self.assertIn(f"script-src 'sha256-{digest}'", headers["Content-Security-Policy"])
 
 
 class GuestbookDocsTest(unittest.TestCase):  # C17
