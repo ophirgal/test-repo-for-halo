@@ -182,3 +182,7 @@ Run the link checker's tests:
 ```bash
 python -m unittest discover -s tests
 ```
+
+## toy-react-app
+
+A tiny Vite + React app for testing Halo's preview and shell. `.factory/start.sh` starts its dev server on port 5173 (`cd toy-react-app && npm ci && npm run dev` by hand).

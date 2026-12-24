@@ -1,0 +1,12 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f1ea; color: #222; }
+.app { max-width: 480px; margin: 48px auto; padding: 0 16px; }
+h1 { margin-bottom: 4px; }
+.sub { margin-top: 0; color: #666; }
+.card { background: #fff; border-radius: 10px; padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #c9c2b4; background: #fff; cursor: pointer; }
+button:hover { background: #f0ebe1; }
+form { display: flex; gap: 8px; }
+input { flex: 1; font: inherit; padding: 6px 8px; border: 1px solid #c9c2b4; border-radius: 6px; }
+ul { padding-left: 18px; }
+li { margin: 6px 0; }
+.link { border: none; background: none; color: #a33; margin-left: 8px; padding: 0; }
