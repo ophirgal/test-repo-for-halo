@@ -10,4 +10,9 @@ input { flex: 1; font: inherit; padding: 6px 8px; border: 1px solid #c9c2b4; bor
 ul { padding-left: 18px; }
 li { margin: 6px 0; }
 .link { border: none; background: none; color: #a33; margin-left: 8px; padding: 0; }
-.footer { margin: 24px 0 0; text-align: center; font-size: 0.85em; color: #666; }
+.footer { margin: 32px 0 0; padding-top: 16px; text-align: center; font-size: 0.9em; font-weight: 600; letter-spacing: .04em; color: #a33; border-top: 2px solid transparent; border-image: linear-gradient(90deg, transparent, #e07a5f, #8e5bd6, transparent) 1; background: linear-gradient(90deg, #e07a5f, #8e5bd6, #3d8bd6, #e07a5f) 0 0 / 300% 100% text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: footer-shimmer 6s linear infinite; }
+.footer::before, .footer::after { content: "\2726"; display: inline-block; margin: 0 8px; color: #e0a83c; -webkit-text-fill-color: #e0a83c; animation: footer-twinkle 1.8s ease-in-out infinite alternate; }
+.footer::after { animation-delay: .9s; }
+@keyframes footer-shimmer { to { background-position: 300% 0; } }
+@keyframes footer-twinkle { from { opacity: .35; transform: scale(.8) rotate(0deg); } to { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .footer, .footer::before, .footer::after { animation: none; } }
