@@ -39,6 +39,8 @@ export default function App() {
           ))}
         </ul>
       </section>
+
+      <footer className="footer">Built for Halo preview testing</footer>
     </main>
   );
 }
