@@ -1,0 +1,14 @@
+{
+  "storyId": "185ce1fa-aa77-42d4-b124-085edd7d055d",
+  "storyKey": "185ce1fa",
+  "title": "e2e-v2 design greeting settings",
+  "approvals": [
+    {
+      "step": "structure",
+      "actor": "Service",
+      "approvedAt": "2026-12-20T13:16:48.865608Z",
+      "messageId": "e01326ea-3c09-48ac-a3bc-a1ed588c8d7d",
+      "headSha": "c6d4ab274bc0fd7a3c26315d2603bbba98704c2b"
+    }
+  ]
+}
