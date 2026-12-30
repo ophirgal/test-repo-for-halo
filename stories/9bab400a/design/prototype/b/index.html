@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B · Side by side</title>
+<meta name="description" content="form left, large card preview beside it">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { color: #222; }
+  .page { display: flex; align-items: stretch; min-height: 100vh; }
+  .flow { flex: 1; min-width: 0; padding: 1.5rem 1.5rem 2rem; box-sizing: border-box; }
+  .flow h1 { margin: 0 0 .25rem; }
+  .flow > p { margin: 0 0 1.5rem; color: #595959; }
+  :root { --s: .05; }
+  @media (min-width: 560px)  { :root { --s: .07; } }
+  @media (min-width: 701px)  { :root { --s: .035; } }
+  @media (min-width: 900px)  { :root { --s: .065; } }
+  @media (min-width: 1100px) { :root { --s: .135; } }
+  @media (min-width: 1300px) { :root { --s: .2; } }
+  @media (min-width: 1600px) { :root { --s: .3; } }
+  @media (min-width: 2000px) { :root { --s: .44; } }
+  @media (min-width: 2400px) { :root { --s: .58; } }
+  .row { display: flex; align-items: flex-start; }
+  .flow { overflow-x: auto; }
+  .screen { flex: none; }
+  .step { font-size: .8rem; font-weight: 600; color: #595959; margin-bottom: .35rem; }
+  .thumb { position: relative; display: block;
+    width: calc(1280px * var(--s) + 375px * var(--s) * .45);
+    height: calc(800px * var(--s) + 667px * var(--s) * .3); }
+  .frame { position: absolute; overflow: hidden; background: #fff; border: 1px solid #bbb; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .frame iframe { border: 0; transform-origin: 0 0; transform: scale(var(--s)); pointer-events: none; display: block; }
+  .desk { left: 0; top: 0; width: calc(1280px * var(--s)); height: calc(800px * var(--s)); }
+  .desk iframe { width: 1280px; height: 800px; }
+  .phone { right: 0; bottom: 0; width: calc(375px * var(--s)); height: calc(667px * var(--s)); border-radius: 4px; border-color: #888; }
+  .phone iframe { width: 375px; height: 667px; }
+  .name { margin-top: .5rem; font-weight: 600; }
+  .name a { color: #0000ee; }
+  .sub { font-size: .8rem; color: #595959; }
+  .arrow { flex: none; width: 10rem; padding: 0 .75rem; box-sizing: border-box;
+    margin-top: calc(1.4rem + 800px * var(--s) / 2 - 1.6rem); text-align: center; }
+  .arrow .lbl { display: block; font-size: .8rem; color: #222; margin-bottom: .2rem; }
+  .arrow svg { display: block; width: 100%; height: 12px; }
+  .ret { position: relative; height: 3.25rem; margin-top: .75rem;
+    margin-left: calc((1280px * var(--s)) / 2);
+    width: calc(1280px * var(--s) + 375px * var(--s) * .45 + 10rem); }
+  .ret svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ret .lbl { position: absolute; left: 50%; bottom: 1.05rem; transform: translateX(-50%); font-size: .8rem; background: #fff; padding: 0 .35rem; white-space: nowrap; }
+  .arrow.exit { width: 9rem; }
+  .exit .pill { display: block; margin-top: .5rem; font-size: .75rem; border-radius: .75rem; text-align: center; }
+  .pill { display: inline-block; border: 1px dashed #767676; border-radius: 999px; padding: .2rem .75rem; color: #595959; }
+  .sizes { margin-top: 1.5rem; font-size: .85rem; color: #595959; }
+  aside { flex: none; width: 340px; border-left: 1px solid #ddd; background: #fafafa; box-sizing: border-box; }
+  aside details { padding: 1rem 1.25rem; height: 100%; box-sizing: border-box; }
+  aside summary { font-weight: 600; cursor: pointer; }
+  aside li { margin: .5rem 0; font-size: .9rem; line-height: 1.4; }
+  aside ul { padding-left: 1.1rem; }
+  aside:has(details:not([open])) { width: 2.75rem; }
+  aside details:not([open]) { padding: 1rem .5rem; }
+  aside details:not([open]) summary { writing-mode: vertical-rl; list-style: none; }
+  @media (max-width: 700px) {
+    .page { flex-direction: column; }
+    aside, aside:has(details:not([open])) { width: auto; border-left: 0; border-top: 1px solid #ddd; }
+    aside details:not([open]) summary { writing-mode: horizontal-tb; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="flow">
+  <h1>Concept B · Side by side</h1>
+  <p>A wider page that puts the card beside the form, so the sender sees the card they are writing while filling it in; Card sent shows the card large, with the confirmation and next steps beside it.</p>
+  <div class="row">
+    <div class="screen">
+      <div class="step">01</div>
+      <a class="thumb" href="greeting-card.html" aria-label="Open Greeting card">
+        <span class="frame desk"><iframe src="greeting-card.html" title="Greeting card" tabindex="-1"></iframe></span>
+        <span class="frame phone"><iframe src="greeting-card.html" title="Greeting card (phone)" tabindex="-1"></iframe></span>
+      </a>
+      <div class="name"><a href="greeting-card.html">Greeting card</a></div>
+      <div class="sub">New screen</div>
+    </div>
+    <div class="arrow">
+      <span class="lbl">Fills in the card, clicks “Send”</span>
+      <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H94" stroke="#222" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+      <svg viewBox="0 0 12 12" style="width:12px;margin:-12px 0 0 auto" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="#222"/></svg>
+    </div>
+    <div class="screen">
+      <div class="step">02</div>
+      <a class="thumb" href="card-sent.html" aria-label="Open Card sent">
+        <span class="frame desk"><iframe src="card-sent.html" title="Card sent" tabindex="-1"></iframe></span>
+        <span class="frame phone"><iframe src="card-sent.html" title="Card sent (phone)" tabindex="-1"></iframe></span>
+      </a>
+      <div class="name"><a href="card-sent.html">Card sent</a></div>
+      <div class="sub">New screen</div>
+    </div>
+    <div class="arrow exit">
+      <span class="lbl">Clicks “Back to the site”</span>
+      <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H94" stroke="#222" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+      <svg viewBox="0 0 12 12" style="width:12px;margin:-12px 0 0 auto" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="#222"/></svg>
+      <span class="pill">Home page, as it is today (no page)</span>
+    </div>
+  </div>
+  <div class="ret" aria-hidden="true">
+    <svg preserveAspectRatio="none" viewBox="0 0 1000 52"><path d="M1000 0V36Q1000 44 990 44H10Q0 44 0 36V0" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg>
+    <svg style="left:-6px;top:-2px;width:12px;height:12px;inset:auto" viewBox="0 0 12 12"><path d="M1 11L6 1l5 10z" fill="#222"/></svg>
+    <span class="lbl">Clicks “Send another card” — back to 01</span>
+  </div>
+  <p class="sizes">Each screen is shown at desktop 1280×800 with the phone at 375×667 over its corner, the two sizes the approved structure’s Devices line names. The dashed arrow returns to an earlier screen; Home page has no page here because it stays as it is.</p>
+</div>
+<aside><details open><summary>Choices made in this prototype</summary>
+<ul>
+<li><strong>Look.</strong> Both screens take the site’s own plain style from the Guestbook (<code>guestbook/page.py</code>): system-ui type, native-looking button, the hint grey #595959. The site has no header, logo or navigation, so the screens have none.</li>
+<li><strong>One fixed card design</strong> (open branch 2): a cream card with a small ornament, set in the serif fallback Georgia.</li>
+<li><strong>Preview updates on Send only</strong> (open branch 3): the site’s pages carry no script, so the default state shows the blank card; it fills in when an entry is wrong and the page comes back with the entries kept (next step).</li>
+<li><strong>Delivery by email</strong> (open branch 1): “Their email” is required; Card sent names the recipient and their address.</li>
+<li><strong>Send</strong> leads straight to Card sent here; the invalid-input and send-failed states are drawn in the next step.</li>
+<li><strong>“Back to the site”</strong> goes to Home page as it is today, which has no page in this prototype, so the link is drawn but does not lead anywhere.</li>
+<li><strong>Sample content:</strong> a birthday card from Daniel to Maya Cohen.</li>
+<li><strong>Direction:</strong> the card is the hero — a 64rem page with form and card in two equal columns (card stays in view while scrolling). On a phone the card moves above the form and the page becomes one column.</li>
+</ul>
+</details></aside>
+</div>
+</body>
+</html>

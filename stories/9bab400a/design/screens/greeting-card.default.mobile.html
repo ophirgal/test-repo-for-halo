@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="design-viewport" content="375x667">
+<title>Greeting card</title>
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body data-change="new" class="phone">
+<main class="wide">
+  <h1>Send a greeting card</h1>
+  <div class="split">
+    <form method="post" action="/card" novalidate>
+        <div class="field">
+          <label for="to">To</label>
+          <input type="text" id="to" name="to" placeholder="Their name, e.g. Maya" autocomplete="off" value="">
+        </div>
+        <div class="field">
+          <label for="email">Their email</label>
+          <input type="email" id="email" name="email" placeholder="maya@example.com" autocomplete="off" value="">
+        </div>
+        <div class="field">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" placeholder="Write your greeting…" aria-describedby="message-hint"></textarea>
+          <p class="hint" id="message-hint">Up to 500 characters.</p>
+        </div>
+        <div class="field">
+          <label for="from">From</label>
+          <input type="text" id="from" name="from" placeholder="Your name, e.g. Daniel" autocomplete="off" value="">
+        </div>
+        <a class="button" href="card-sent.default.mobile.html">Send</a>
+      </form>
+    <section class="preview" aria-label="Card preview">
+      <div class="card" aria-label="Card preview">
+        <svg class="orn" viewBox="0 0 120 24" aria-hidden="true"><g fill="none" stroke="#b5651d" stroke-width="1.5" stroke-linecap="round"><path d="M4 12h38M78 12h38"/><path d="M60 4c4 4 4 12 0 16c-4-4-4-12 0-16z" fill="#e8a87c"/><path d="M48 12c4-5 8-5 12 0c-4 5-8 5-12 0zM72 12c-4-5-8-5-12 0c4 5 8 5 12 0z" fill="#f3c9a8"/></g></svg>
+        <p class="to blank">Dear …</p>
+        <p class="msg blank">Your message will appear here.</p>
+        <p class="from blank">From …</p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

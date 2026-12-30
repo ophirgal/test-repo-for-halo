@@ -1,0 +1,31 @@
+html, body { margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; }
+main { padding: 1rem; max-width: 40rem; margin: 0 auto; }
+h1 { overflow-wrap: anywhere; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.hint, time { color: #595959; font-size: 0.875rem; }
+.error { color: #b00020; overflow-wrap: anywhere; }
+input, textarea { font: inherit; padding: 0.5rem; width: 100%; box-sizing: border-box; }
+textarea { min-height: 7rem; resize: vertical; }
+.field { margin-bottom: 1rem; }
+.field .hint { margin: 0.25rem 0 0; }
+/* a link drawn as the site's native button (the prototype has no forms) */
+.button { display: inline-block; font: inherit; padding: 0.5rem 1rem; color: #000; text-decoration: none;
+  background: #efefef; border: 1px solid #767676; border-radius: 3px; }
+.button:hover { background: #e5e5e5; }
+.link { color: #0000ee; text-decoration: underline; }
+/* the one fixed card design */
+.card { background: #fffaf3; border: 1px solid #e3cdb5; border-radius: 6px; padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08); font-family: Georgia, "Times New Roman", serif; color: #3b2a1a; }
+.card .orn { display: block; width: 7.5rem; height: 1.5rem; margin: 0 auto 1rem; }
+.card .to { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.card .msg { margin: 0 0 1rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.card .from { margin: 0; text-align: right; font-style: italic; }
+.card .blank { color: #a08c78; }
+
+/* Concept A · Stacked: one 40rem column, as the guestbook */
+.preview { margin: 0 0 1.5rem; }
+.preview .card { max-width: 26rem; margin: 0 auto; }
+.actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1.5rem; }
+.sent-to { margin: 0 0 1.5rem; overflow-wrap: anywhere; }
+.sent .card { max-width: 26rem; }

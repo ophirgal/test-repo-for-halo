@@ -1,0 +1,28 @@
+{
+  "storyId": "9bab400a-a2f6-4fe6-8add-2b458a08b10e",
+  "storyKey": "9bab400a",
+  "title": "Design a screen for sending a greeting card.",
+  "approvals": [
+    {
+      "step": "structure",
+      "decisionId": "cd855e35-c080-4eb4-a441-1060fe1316ef",
+      "actor": "Ophir Gal",
+      "approvedAt": "2026-12-20T09:05:48.327573Z",
+      "headSha": "3e0047a1a1d505593791d1e9db01d841612ffbcc"
+    },
+    {
+      "step": "prototype",
+      "decisionId": "397eb7bd-eff4-48f5-9b60-30f45592afee",
+      "actor": "Ophir Gal",
+      "approvedAt": "2026-12-20T09:28:07.540934Z",
+      "headSha": "f7ac0bec3990feffcd0b7cd11c5b7718e9cca043"
+    },
+    {
+      "step": "screens",
+      "decisionId": "28a55f63-270e-44a1-ac88-7ea1f3cc926d",
+      "actor": "Ophir Gal",
+      "approvedAt": "2026-12-20T09:58:56.109182Z",
+      "headSha": "c66c77753e6fd40b17a062a9634105901f6e1fcd"
+    }
+  ]
+}
